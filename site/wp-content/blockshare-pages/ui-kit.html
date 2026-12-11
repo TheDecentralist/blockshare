@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Street Level UI kit · Block Share and Community's</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/wp-content/uploads/bs-shared/street/bs-street.css?v=1.0">
+<script src="/wp-content/uploads/bs-shared/street/bs-street.js?v=1.0" defer></script>
+<style>
+/* page-only helpers for the kit itself */
+.kit-label{font:600 15px var(--bs-body);color:var(--bs-mountain);margin:0 0 12px}
+.kit-block{margin-top:40px}
+.kit-frame{border:1px dashed var(--bs-line-strong);border-radius:var(--bs-radius);overflow:hidden;background:var(--bs-ground)}
+.kit-swatches{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.kit-swatch{border:1px solid var(--bs-line);border-radius:14px;overflow:hidden;background:var(--bs-cloud);font-size:15px}
+.kit-swatch i{display:block;height:64px}
+.kit-swatch div{padding:10px 12px}
+.kit-swatch b{display:block;font-family:var(--bs-head)}
+.kit-toc{display:flex;flex-wrap:wrap;gap:8px 18px;font-weight:700}
+.kit-toc a{text-decoration:none}
+</style>
+</head>
+<body class="bs-street" data-door="block">
+
+<!-- Icon set: line drawings, navy stroke, used in steps and cards -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-house" viewBox="0 0 26 30"><path d="M2 12 L13 2 L24 12 V28 H2 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-lend" viewBox="0 0 64 64"><g fill="none" stroke="#135276" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M8 30 L32 10 L56 30 V56 H8 Z" fill="#FFFFFF"/><rect x="22" y="36" width="20" height="16" rx="2" fill="#F4B324"/><path d="M32 36 V44 M22 42 H42"/><path d="M32 18 V30 M27 25 L32 30 L37 25" stroke="#566314"/></g></symbol>
+    <symbol id="i-earn" viewBox="0 0 64 64"><g fill="none" stroke="#135276" stroke-width="2.6" stroke-linejoin="round"><circle cx="26" cy="38" r="16" fill="#F4B324"/><circle cx="40" cy="26" r="16" fill="#FFF6E0"/><text x="40" y="31" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="13" fill="#135276" stroke="none">CC</text></g></symbol>
+    <symbol id="i-ebike" viewBox="0 0 64 64"><g fill="none" stroke="#135276" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="15" cy="44" r="10" fill="#FFFFFF"/><circle cx="49" cy="44" r="10" fill="#FFFFFF"/><path d="M15 44 L26 26 H42 L49 44 M26 26 L33 44 H15 M42 26 L39 17 H46"/><path d="M22 20 H31" /><rect x="28" y="29" width="10" height="6" rx="1.5" fill="#B0BA37"/></g></symbol>
+    <symbol id="i-scooter" viewBox="0 0 64 64"><g fill="none" stroke="#135276" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="14" cy="48" r="6" fill="#FFFFFF"/><circle cx="50" cy="48" r="6" fill="#FFFFFF"/><path d="M14 48 L20 42 H42 L46 12 H54"/><path d="M42 42 L50 48"/><rect x="20" y="38" width="22" height="4" rx="2" fill="#68AFB1"/></g></symbol>
+    <symbol id="i-vacuum" viewBox="0 0 64 64"><g fill="none" stroke="#135276" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><rect x="6" y="34" width="28" height="18" rx="9" fill="#E07B24"/><circle cx="14" cy="52" r="3" fill="#FFFFFF"/><circle cx="28" cy="52" r="3" fill="#FFFFFF"/><path d="M32 38 C44 34 42 20 48 12"/><path d="M48 12 L52 52 M46 54 H60"/></g></symbol>
+    <symbol id="i-ladder" viewBox="0 0 64 64"><g fill="none" stroke="#135276" stroke-width="2.6" stroke-linecap="round"><path d="M22 6 L14 58 M42 6 L50 58"/><path d="M20.5 16 H43.5 M19 26 H45 M17.5 36 H46.5 M16 46 H48" stroke="#E07B24"/></g></symbol>
+    <symbol id="i-tent" viewBox="0 0 64 64"><g fill="none" stroke="#135276" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M6 52 L32 12 L58 52 Z" fill="#68AFB1"/><path d="M32 12 L24 52 H40 Z" fill="#FFFFFF"/><path d="M2 52 H62"/></g></symbol>
+    <symbol id="i-drill" viewBox="0 0 64 64"><g fill="none" stroke="#135276" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M8 18 H40 V32 H8 Z" fill="#B0BA37"/><path d="M40 21 H48 V29 H40"/><path d="M48 25 H60"/><path d="M16 32 L12 54 H26 L28 32" fill="#FFFFFF"/></g></symbol>
+    <symbol id="i-storage" viewBox="0 0 64 64"><g fill="none" stroke="#135276" stroke-width="2.6" stroke-linejoin="round"><rect x="8" y="14" width="48" height="40" rx="3" fill="#F3E2C4"/><path d="M8 27 H56 M8 40 H56"/><path d="M28 20 H36 M28 33 H36 M28 46 H36" stroke-linecap="round"/></g></symbol>
+  </defs>
+</svg>
+
+<!-- ================= Block Share header ================= -->
+<header class="bs-header">
+  <div class="bs-header__in">
+    <a class="bs-brand" href="/" aria-label="Block Share home">
+      <img src="/wp-content/uploads/bs-shared/blockshare-mark-navy.svg" alt="">
+      <span class="bs-brand__name">Block Share</span>
+    </a>
+    <button class="bs-nav-toggle" type="button" aria-expanded="false" aria-controls="nav-block" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="bs-nav" id="nav-block" aria-label="Main">
+      <a class="bs-nav__link" href="#how" aria-current="page">How it works</a>
+      <a class="bs-nav__link" href="#pools">Pools near you</a>
+      <a class="bs-nav__link" href="#host">Host your building</a>
+      <div class="bs-dd">
+        <button class="bs-dd__btn" type="button" aria-expanded="false">Block Power<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <ul class="bs-dd__menu">
+          <li><a href="/peoples-policy/">People's Policy<small>Back the changes your block wants</small></a></li>
+          <li><a href="https://policy-decoder.blockshare.ca">Policy Decoder<small>See what a policy really does</small></a></li>
+          <li><a href="/blockbudget/">Block Budget map<small>What your block spends, and where it goes</small></a></li>
+        </ul>
+      </div>
+      <a class="bs-nav__link" href="/about/">About</a>
+      <a class="bs-door-switch" href="https://communitys.ca">Community's ↗</a>
+      <a class="bs-btn" href="/join/">Join your block</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- Hero with park scene -->
+<section class="bs-hero" aria-labelledby="hero-title">
+  <div class="bs-wrap">
+    <h1 id="hero-title">Share what you have. Use what your block has.</h1>
+    <p class="bs-lead">Lend your vacuum to the pool on your floor, earn Community Credits, and use them on the e-bikes in the parkade.</p>
+    <form class="bs-finder" action="/join/" method="get">
+      <label class="bs-label" for="pc">Find your block</label>
+      <div class="bs-finder__row" style="margin-top:8px">
+        <input class="bs-input" id="pc" name="postal" type="text" inputmode="text" autocomplete="postal-code" placeholder="Postal code, e.g. V6H 3V7">
+        <button class="bs-btn" type="submit">See what's near me</button>
+      </div>
+      <p class="bs-help" style="margin:8px 0 0">We only use this to show your nearest pools.</p>
+    </form>
+  </div>
+  <div class="bs-scene bs-scene--park" aria-hidden="true" style="margin-top:24px">
+    <img class="bs-scene__item" src="/wp-content/uploads/bs-shared/illustrations/leaves.svg" alt="" style="--x:5%;--w:13%;--b:52%">
+    <img class="bs-scene__item" src="/wp-content/uploads/bs-shared/illustrations/tree-left.svg" alt="" style="--x:3%;--w:11%">
+    <img class="bs-scene__item" src="/wp-content/uploads/bs-shared/illustrations/small-tree.svg" alt="" style="--x:15%;--w:8%">
+    <img class="bs-scene__item" src="/wp-content/uploads/bs-shared/illustrations/small-tree.svg" alt="" style="--x:60%;--w:7%">
+    <img class="bs-scene__item" src="/wp-content/uploads/bs-shared/illustrations/bench.svg" alt="" style="--x:27%;--w:8%">
+    <img class="bs-scene__item" src="/wp-content/uploads/bs-shared/illustrations/lamp-post.svg" alt="" style="--x:38%;--w:2.4%">
+    <img class="bs-scene__item" src="/wp-content/uploads/bs-shared/illustrations/tree-right.svg" alt="" style="--x:74%;--w:10%">
+    <img class="bs-scene__item" src="/wp-content/uploads/bs-shared/illustrations/post-box.svg" alt="" style="--x:87%;--w:2.2%">
+    <img class="bs-scene__item bs-scene__item--flip bs-scene__item--hide-s" src="/wp-content/uploads/bs-shared/illustrations/tree-left.svg" alt="" style="--x:91%;--w:9%">
+    <div class="bs-scene__ground"></div>
+  </div>
+</section>
+
+<section class="bs-section bs-section--alt">
+  <div class="bs-wrap">
+    <div class="bs-section__head">
+      <span class="bs-tag bs-tag--harvest">UI kit · v1.0</span>
+      <h2 style="margin-top:14px">Street Level components</h2>
+      <p class="bs-lead">Every shared piece for Block Share and Community's, built from one stylesheet. The header and hero above are the Block Share versions.</p>
+      <nav class="kit-toc" aria-label="Kit sections"><a href="#colour">Colour and type</a><a href="#buttons">Buttons</a><a href="#tags">Tags and chips</a><a href="#how">Steps</a><a href="#pools">Pool cards</a><a href="#forms">Forms</a><a href="#own">Ownership</a><a href="#reading">Reading</a><a href="#community">Community's door</a><a href="#footers">Footers</a></nav>
+    </div>
+  </div>
+</section>
+
+<!-- Colour and type -->
+<section class="bs-section" id="colour">
+  <div class="bs-wrap">
+    <h2>Colour and type</h2>
+    <p class="bs-lead">Light grounds, navy text, one green for actions. Accent colours live in the illustrations, not on text.</p>
+    <div class="kit-swatches kit-block">
+      <div class="kit-swatch"><i style="background:#EEF6FC"></i><div><b>Daylight</b>#EEF6FC · Block Share ground</div></div>
+      <div class="kit-swatch"><i style="background:#FFFCF5"></i><div><b>Paper</b>#FFFCF5 · Community's ground</div></div>
+      <div class="kit-swatch"><i style="background:#FFFFFF"></i><div><b>Cloud</b>#FFFFFF · cards, header</div></div>
+      <div class="kit-swatch"><i style="background:#135276"></i><div><b>Block Navy</b>#135276 · text 8.4:1</div></div>
+      <div class="kit-swatch"><i style="background:#4F6B80"></i><div><b>Mountain</b>#4F6B80 · quiet text 5.6:1</div></div>
+      <div class="kit-swatch"><i style="background:#566314"></i><div><b>Share Green</b>#566314 · actions 6.6:1</div></div>
+      <div class="kit-swatch"><i style="background:#F4B324"></i><div><b>Harvest</b>#F4B324 · highlights, focus</div></div>
+      <div class="kit-swatch"><i style="background:#0972BA"></i><div><b>Block Blue</b>#0972BA · links 5.1:1</div></div>
+      <div class="kit-swatch"><i style="background:#B0BA37"></i><div><b>Share Lime</b>#B0BA37 · art only</div></div>
+      <div class="kit-swatch"><i style="background:#68AFB1"></i><div><b>Inlet</b>#68AFB1 · art only</div></div>
+      <div class="kit-swatch"><i style="background:#E07B24"></i><div><b>Maple</b>#E07B24 · art only</div></div>
+      <div class="kit-swatch"><i style="background:#B4432F"></i><div><b>Barn</b>#B4432F · warnings only</div></div>
+    </div>
+    <div class="bs-split kit-block">
+      <div>
+        <p class="kit-label">Headings · Figtree 700 / 600, sentence case</p>
+        <h1 style="font-size:52px">The power was always yours.</h1>
+        <h2>Four steps. Your block. This week.</h2>
+        <h3>What's in the pool on your floor</h3>
+      </div>
+      <div>
+        <p class="kit-label">Body · Atkinson Hyperlegible 18px, made for easy reading</p>
+        <p class="bs-lead">A lead paragraph sits under a heading and says what the visitor can do here.</p>
+        <p>Body text is 18px with generous line spacing. Links look <a href="#">like this</a>. Quiet notes use the Mountain colour.</p>
+        <p class="bs-quiet">Quiet text for help lines, dates and captions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="bs-rule" aria-hidden="true"><svg><use href="#i-house"/></svg></div>
+
+<!-- Buttons -->
+<section class="bs-section" id="buttons">
+  <div class="bs-wrap">
+    <h2>Buttons and links</h2>
+    <p class="bs-lead">Green is the one action colour. One main button per screen; everything else is a quieter link.</p>
+    <div class="bs-actions kit-block">
+      <a class="bs-btn" href="#">Join your block</a>
+      <a class="bs-btn bs-btn--outline" href="#">How it works</a>
+      <a class="bs-btn bs-btn--small" href="#">Borrow</a>
+      <button class="bs-btn" type="button" disabled>Not available</button>
+      <a class="bs-link-arrow" href="#">See all pools</a>
+    </div>
+    <div class="bs-actions kit-block" style="background:#566314;padding:24px;border-radius:20px">
+      <a class="bs-btn bs-btn--gold" href="#">Gold, only on a green ground</a>
+      <span style="color:#fff">Secondary actions on green use Harvest.</span>
+    </div>
+  </div>
+</section>
+<div class="bs-rule" aria-hidden="true"><svg><use href="#i-house"/></svg></div>
+
+<!-- Tags and chips -->
+<section class="bs-section" id="tags">
+  <div class="bs-wrap">
+    <h2>Tags, filters and credits</h2>
+    <div class="kit-block">
+      <p class="kit-label">Tags label a card's kind or place</p>
+      <div class="bs-chips">
+        <span class="bs-tag">False Creek South</span>
+        <span class="bs-tag bs-tag--green">Share pool</span>
+        <span class="bs-tag bs-tag--harvest">Micro-asset</span>
+        <span class="bs-tag bs-tag--inlet">Getting around</span>
+        <span class="bs-tag bs-tag--barn">Policy alert</span>
+        <span class="bs-tag bs-tag--green bs-tag--dot">Available now</span>
+      </div>
+    </div>
+    <div class="kit-block">
+      <p class="kit-label">Filter chips · tap to switch on and off</p>
+      <div class="bs-chips" id="chips-demo">
+        <button class="bs-chip" type="button" aria-pressed="true">Tools <span class="bs-chip__count">12</span></button>
+        <button class="bs-chip" type="button" aria-pressed="false">Getting around <span class="bs-chip__count">6</span></button>
+        <button class="bs-chip" type="button" aria-pressed="false">Household <span class="bs-chip__count">9</span></button>
+        <button class="bs-chip" type="button" aria-pressed="false">Outdoors <span class="bs-chip__count">4</span></button>
+      </div>
+    </div>
+    <div class="kit-block">
+      <p class="kit-label">Credit balance</p>
+      <span class="bs-credit"><span class="bs-credit__coin">CC</span>45 Community Credits</span>
+      <span class="bs-quiet" style="margin-left:12px">1 credit = 1 minute = $1</span>
+    </div>
+  </div>
+</section>
+
+<!-- Steps -->
+<section class="bs-section bs-section--alt" id="how">
+  <div class="bs-wrap">
+    <div class="bs-section__head">
+      <h2>How it works</h2>
+      <p class="bs-lead">Three steps, each with a picture and one plain sentence.</p>
+    </div>
+    <ol class="bs-steps">
+      <li class="bs-step"><div class="bs-step__art"><svg><use href="#i-lend"/></svg></div><span class="bs-step__num"></span><h3>Add something to your pool</h3><p>Your vacuum, ladder or tent joins the pool on your floor. It stays yours.</p></li>
+      <li class="bs-step"><div class="bs-step__art"><svg><use href="#i-earn"/></svg></div><span class="bs-step__num"></span><h3>Earn credits</h3><p>Each time a neighbour borrows it, you earn Community Credits.</p></li>
+      <li class="bs-step"><div class="bs-step__art"><svg><use href="#i-ebike"/></svg></div><span class="bs-step__num"></span><h3>Use the pools near you</h3><p>Spend credits on the e-bikes and e-scooters in the parkade.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Pool cards -->
+<section class="bs-section" id="pools">
+  <div class="bs-wrap">
+    <div class="bs-section__head">
+      <h2>What's in pools near you</h2>
+      <p class="bs-lead">Item cards with a live filter. Real photos replace the drawings when members add their own.</p>
+    </div>
+    <div class="bs-chips" id="pool-chips" style="margin-bottom:12px">
+      <button class="bs-chip" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="bs-chip" type="button" data-filter="move" aria-pressed="false">Getting around</button>
+      <button class="bs-chip" type="button" data-filter="home" aria-pressed="false">Household</button>
+      <button class="bs-chip" type="button" data-filter="tools" aria-pressed="false">Tools</button>
+      <button class="bs-chip" type="button" data-filter="out" aria-pressed="false">Outdoors</button>
+    </div>
+    <p class="bs-quiet" aria-live="polite" id="pool-count" style="margin-bottom:20px"></p>
+    <div class="bs-grid" data-pool-grid="#pool-chips" data-pool-count="#pool-count">
+      <a class="bs-card" href="#" data-cat="move"><div class="bs-card__media"><svg><use href="#i-ebike"/></svg></div><div class="bs-card__body"><span class="bs-tag bs-tag--inlet">Parkade, Level P1</span><h3 class="bs-card__title">E-bike</h3><div class="bs-card__meta"><span class="bs-avail">2 available</span><strong>8 CC / hour</strong></div></div></a>
+      <a class="bs-card" href="#" data-cat="move"><div class="bs-card__media"><svg><use href="#i-scooter"/></svg></div><div class="bs-card__body"><span class="bs-tag bs-tag--inlet">Parkade, Level P1</span><h3 class="bs-card__title">E-scooter</h3><div class="bs-card__meta"><span class="bs-avail">3 available</span><strong>5 CC / hour</strong></div></div></a>
+      <a class="bs-card" href="#" data-cat="home"><div class="bs-card__media"><svg><use href="#i-vacuum"/></svg></div><div class="bs-card__body"><span class="bs-tag bs-tag--green">Your floor</span><h3 class="bs-card__title">Canister vacuum</h3><div class="bs-card__meta"><span class="bs-avail">Available</span><strong>3 CC / day</strong></div></div></a>
+      <a class="bs-card" href="#" data-cat="tools"><div class="bs-card__media"><svg><use href="#i-ladder"/></svg></div><div class="bs-card__body"><span class="bs-tag bs-tag--green">Storage room B</span><h3 class="bs-card__title">8-foot ladder</h3><div class="bs-card__meta"><span class="bs-avail bs-avail--out">Back Friday</span><strong>2 CC / day</strong></div></div></a>
+      <a class="bs-card" href="#" data-cat="tools"><div class="bs-card__media"><svg><use href="#i-drill"/></svg></div><div class="bs-card__body"><span class="bs-tag bs-tag--green">Storage room B</span><h3 class="bs-card__title">Cordless drill</h3><div class="bs-card__meta"><span class="bs-avail">Available</span><strong>2 CC / day</strong></div></div></a>
+      <a class="bs-card" href="#" data-cat="out"><div class="bs-card__media"><svg><use href="#i-tent"/></svg></div><div class="bs-card__body"><span class="bs-tag bs-tag--green">Building 2</span><h3 class="bs-card__title">Four-person tent</h3><div class="bs-card__meta"><span class="bs-avail">Available</span><strong>6 CC / day</strong></div></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- Feature panel with photo -->
+<section class="bs-section bs-section--alt" id="host">
+  <div class="bs-wrap">
+    <div class="bs-feature">
+      <div class="bs-feature__media"><img src="/wp-content/uploads/bs-shared/home/share.jpg" alt="Neighbours on a False Creek South lane"></div>
+      <div class="bs-feature__body">
+        <span class="bs-tag bs-tag--green" style="align-self:flex-start">Block Hosts</span>
+        <h2>Start a pool in your building</h2>
+        <p>Block Hosts set up the pool, keep the shared items in good shape and welcome new neighbours. Hosts earn credits for their time.</p>
+        <div class="bs-actions"><a class="bs-btn" href="/become-host/">Become a Block Host</a><a class="bs-link-arrow" href="#">What hosts do</a></div>
+      </div>
+    </div>
+    <p class="bs-quiet" style="margin-top:12px">Feature panel: one of your own photos beside a short heading, a sentence and one action.</p>
+  </div>
+</section>
+
+<!-- Forms and notices -->
+<section class="bs-section" id="forms">
+  <div class="bs-wrap bs-split" style="align-items:start">
+    <div>
+      <h2>Forms</h2>
+      <p class="bs-lead">Large fields, a label above every field and help text in plain words.</p>
+      <form class="bs-form kit-block" onsubmit="return false">
+        <div class="bs-field"><label class="bs-label" for="f-phone">Mobile number</label><input class="bs-input" id="f-phone" type="tel" autocomplete="tel" placeholder="604 555 0123"><span class="bs-help">We'll text you a code. No spam, ever.</span></div>
+        <div class="bs-field bs-field--error"><label class="bs-label" for="f-postal">Postal code</label><input class="bs-input" id="f-postal" type="text" value="V6H" aria-invalid="true" aria-describedby="f-postal-err"><span class="bs-error" id="f-postal-err">Please enter the full postal code, like V6H 3V7.</span></div>
+        <div class="bs-field"><label class="bs-label" for="f-age">Age range</label><select class="bs-select" id="f-age"><option>Choose one</option><option>18–29</option><option>30–49</option><option>50–64</option><option>65 and over</option></select></div>
+        <label class="bs-check"><input type="checkbox" checked><span>I agree to join my block and receive texts about my pools.</span></label>
+        <button class="bs-btn" type="submit">Join and get 15 credits</button>
+      </form>
+    </div>
+    <div>
+      <h2>Notices</h2>
+      <p class="bs-lead">Short messages after an action. Colour plus an icon, never colour alone.</p>
+      <div class="bs-stack kit-block">
+        <div class="bs-notice"><p>Your block has 3 pools and 41 shared items.</p></div>
+        <div class="bs-notice bs-notice--success"><p>You're in. 15 Community Credits are in your account.</p></div>
+        <div class="bs-notice bs-notice--warn"><p>That code didn't match. Check the text message and try again.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Community's door ================= -->
+<div data-door="community" id="community" style="background:var(--bs-ground)">
+  <header class="bs-header" style="position:relative">
+    <div class="bs-header__in">
+      <a class="bs-brand" href="https://communitys.ca" aria-label="Community's home">
+        <img src="/wp-content/uploads/bs-shared/blockshare-mark-navy.svg" alt="">
+        <span class="bs-brand__name">Community's</span>
+      </a>
+      <button class="bs-nav-toggle" type="button" aria-expanded="false" aria-controls="nav-comm" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="bs-nav" id="nav-comm" aria-label="Community's main">
+        <a class="bs-nav__link" href="#">How it works</a>
+        <div class="bs-dd">
+          <button class="bs-dd__btn" type="button" aria-expanded="false">Programs<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <ul class="bs-dd__menu">
+            <li><a href="#">Buy Back the Block<small>Own a share of the places around you</small></a></li>
+            <li><a href="#">Buy Back the Family Farm<small>A direct stake in the farms that feed us</small></a></li>
+            <li><a href="#">Restore to Own</a></li>
+            <li><a href="#">Permanent Land Trust</a></li>
+            <li><a href="#">Block Ready<small>Emergency supplies, shared</small></a></li>
+          </ul>
+        </div>
+        <a class="bs-nav__link" href="#">Tools</a>
+        <a class="bs-nav__link" href="#">About</a>
+        <a class="bs-door-switch" href="https://blockshare.ca">Block Share ↗</a>
+        <a class="bs-btn" href="#">Join Community's</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="bs-hero" aria-labelledby="c-hero">
+    <div class="bs-wrap">
+      <h1 id="c-hero">Own the economy, together.</h1>
+      <p class="bs-lead">The money we already spend can build things we own together: bikes, storage, farms and the block itself.</p>
+      <div class="bs-actions"><a class="bs-btn" href="#">Join Community's</a><a class="bs-btn bs-btn--outline" href="#">How owning works</a></div>
+    </div>
+    <div class="bs-scene bs-scene--farm" aria-hidden="true" style="margin-top:32px;aspect-ratio:1440/330">
+      <div style="position:absolute;left:-6%;bottom:12%;width:58%;height:46%;border-radius:50% 50% 0 0;background:#EBD49A"></div>
+      <div style="position:absolute;right:-8%;bottom:12%;width:52%;height:36%;border-radius:50% 50% 0 0;background:#E2C58A"></div>
+      <img class="bs-scene__item" src="/wp-content/uploads/bs-shared/illustrations/farm/silos.png" alt="" style="--x:67%;--w:11%;--b:24%;--z:1">
+      <img class="bs-scene__item" src="/wp-content/uploads/bs-shared/illustrations/farm/barn.png" alt="" style="--x:56%;--w:21%;--b:24%;--z:2">
+      <img class="bs-scene__item bs-scene__item--hide-s" src="/wp-content/uploads/bs-shared/illustrations/farm/windmill.png" alt="" style="--x:82%;--w:5%;--b:24%">
+      <img class="bs-scene__item" src="/wp-content/uploads/bs-shared/illustrations/farm/tractor_and_plough.png" alt="" style="--x:7%;--w:21%;--b:12%;--z:4">
+      <img class="bs-scene__item" src="/wp-content/uploads/bs-shared/illustrations/farm/hay_bale_right.png" alt="" style="--x:44%;--w:4.5%;--b:12%;--z:4">
+      <img class="bs-scene__item bs-scene__item--hide-s" src="/wp-content/uploads/bs-shared/illustrations/farm/hay_bale_left.png" alt="" style="--x:86%;--w:6%;--b:12%;--z:4">
+      <img class="bs-scene__field" src="/wp-content/uploads/bs-shared/illustrations/farm/foreground_field.png" alt="" style="position:absolute;left:0;bottom:-26%;width:100%;z-index:3">
+    </div>
+  </section>
+
+  <section class="bs-section" id="own">
+    <div class="bs-wrap">
+      <div class="bs-section__head">
+        <h2>Ownership cards</h2>
+        <p class="bs-lead">For Community's offers: a picture, what it is, the price per share and how close it is to being fully owned.</p>
+      </div>
+      <div class="bs-grid bs-grid--3">
+        <a class="bs-card" href="#"><div class="bs-card__media" style="background:#FFF6E0"><img src="/wp-content/uploads/bs-shared/illustrations/farm/barn.png" alt="" style="object-fit:contain;padding:18% 12%"></div><div class="bs-card__body"><span class="bs-tag bs-tag--harvest">Family Farm</span><h3 class="bs-card__title">Fraser Valley farm share</h3><div class="bs-progress" role="img" aria-label="62 percent owned"><span style="width:62%"></span></div><div class="bs-progress__label"><span>62% owned</span><span>38 shares left</span></div><div class="bs-card__meta"><span>$50 a share</span><strong>Own a share</strong></div></div></a>
+        <a class="bs-card" href="#"><div class="bs-card__media"><svg><use href="#i-ebike"/></svg></div><div class="bs-card__body"><span class="bs-tag bs-tag--harvest">Micro-asset</span><h3 class="bs-card__title">Block e-bike fleet</h3><div class="bs-progress" role="img" aria-label="80 percent owned"><span style="width:80%"></span></div><div class="bs-progress__label"><span>80% owned</span><span>12 shares left</span></div><div class="bs-card__meta"><span>$25 a share</span><strong>Own a share</strong></div></div></a>
+        <a class="bs-card" href="#"><div class="bs-card__media" style="background:#FDF0E2"><svg><use href="#i-storage"/></svg></div><div class="bs-card__body"><span class="bs-tag bs-tag--harvest">Block Ready</span><h3 class="bs-card__title">Shared emergency pantry</h3><div class="bs-progress" role="img" aria-label="24 percent owned"><span style="width:24%"></span></div><div class="bs-progress__label"><span>24% owned</span><span>Monthly contributions</span></div><div class="bs-card__meta"><span>$10 a month</span><strong>Join in</strong></div></div></a>
+      </div>
+      <p class="bs-quiet" style="margin-top:14px">Sample figures only. These cards will also power the What you can own page when the store is built.</p>
+    </div>
+  </section>
+</div>
+
+<!-- Reading -->
+<section class="bs-section bs-section--alt" id="reading">
+  <div class="bs-wrap">
+    <h2 style="text-align:center">Reading</h2>
+    <p class="bs-lead" style="text-align:center;margin:0 auto 40px">The library template: one readable column, a short summary up front, and pull quotes.</p>
+  </div>
+  <article class="bs-article">
+    <span class="bs-tag">Economics</span>
+    <h2 style="margin-top:12px">Private Taxes: the invisible hand in your pocket</h2>
+    <div class="bs-byline"><span>Ward Stirrat</span><span>17 March 2026</span><span>14-minute read</span></div>
+    <details class="bs-summary"><summary>In 4 minutes</summary><p>A short version sits here, folded away, so one page serves both quick and full readers.</p></details>
+    <p>Long reads use a 700px column at 19px, which keeps lines to a comfortable length on any screen. Headings, lists, tables and figures all have shared styles, so a converted article needs no extra work.</p>
+    <figure class="bs-quote"><svg><use href="#i-house"/></svg><blockquote>“Every dollar extracted is a piece of your life.”</blockquote><figcaption>From Private Taxes</figcaption></figure>
+    <p>Charts sit inside a figure with a caption below them.</p>
+  </article>
+</section>
+
+</main>
+
+<!-- ================= Footers ================= -->
+<div id="footers"></div>
+<footer class="bs-footer">
+  <div class="bs-wrap">
+    <div class="bs-footer__grid">
+      <div>
+        <a class="bs-brand" href="/" aria-label="Block Share home"><img src="/wp-content/uploads/bs-shared/blockshare-mark-navy.svg" alt="" style="height:40px"><span class="bs-brand__name">Block Share</span></a>
+        <p style="margin-top:12px">Share, earn and use what your block has.</p>
+        <a class="bs-footer__door" href="https://communitys.ca"><svg width="40" height="40" aria-hidden="true"><use href="#i-earn"/></svg><span><strong>Community's</strong>Own the economy, together ↗</span></a>
+      </div>
+      <div><h4>Use it</h4><ul><li><a href="#">How it works</a></li><li><a href="#">Pools near you</a></li><li><a href="#">Host your building</a></li><li><a href="#">Join your block</a></li></ul></div>
+      <div><h4>Block Power</h4><ul><li><a href="#">People's Policy</a></li><li><a href="#">Policy Decoder</a></li><li><a href="#">Block Budget map</a></li></ul></div>
+      <div><h4>More</h4><ul><li><a href="#">Library</a></li><li><a href="#">The Decentralist</a></li><li><a href="#">About and support</a></li><li><a href="#">Contact</a></li></ul></div>
+    </div>
+    <div class="bs-footer__base"><span>© 2026 Block Share · Vancouver, BC</span><span><a href="#">Privacy</a> · <a href="#">Sign in</a></span></div>
+  </div>
+</footer>
+<footer class="bs-footer" data-door="community" style="background:#FFFCF5">
+  <div class="bs-wrap">
+    <div class="bs-footer__grid">
+      <div>
+        <a class="bs-brand" href="#" aria-label="Community's home"><img src="/wp-content/uploads/bs-shared/blockshare-mark-navy.svg" alt="" style="height:40px"><span class="bs-brand__name">Community's</span></a>
+        <p style="margin-top:12px">Own the economy, together.</p>
+        <a class="bs-footer__door" href="https://blockshare.ca"><svg width="40" height="40" aria-hidden="true"><use href="#i-lend"/></svg><span><strong>Block Share</strong>Share what your block has ↗</span></a>
+      </div>
+      <div><h4>Own</h4><ul><li><a href="#">How owning works</a></li><li><a href="#">Programs</a></li><li><a href="#">Community Credits</a></li></ul></div>
+      <div><h4>Tools</h4><ul><li><a href="#">LEI calculator</a></li><li><a href="#">Credits diagram</a></li><li><a href="#">Micro-asset calculator</a></li></ul></div>
+      <div><h4>More</h4><ul><li><a href="#">Library</a></li><li><a href="#">About Community's</a></li><li><a href="#">Contact</a></li></ul></div>
+    </div>
+    <div class="bs-footer__base"><span>© 2026 Community's · powered by Block Share</span><span><a href="#">Privacy</a> · <a href="#">Sign in</a></span></div>
+  </div>
+</footer>
+</body>
+</html>
