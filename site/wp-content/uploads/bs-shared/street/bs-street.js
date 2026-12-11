@@ -1,10 +1,25 @@
-/* Street Level — small behaviours for Block Share and Community's pages. v1.0
+/* Street Level — small behaviours for Block Share and Community's pages. v1.1
    <script src="/wp-content/uploads/bs-shared/street/bs-street.js?v=1.0" defer></script> */
 (function () {
   "use strict";
   function ready(fn) { document.readyState !== "loading" ? fn() : document.addEventListener("DOMContentLoaded", fn); }
 
+  // Show empty image slots with their ID and spec when the address has ?slots
+  if (/[?&]slots\b/.test(location.search) || document.documentElement.hasAttribute("data-show-slots")) {
+    document.documentElement.classList.add("bs-show-slots");
+  }
+
   ready(function () {
+    // Image slots: mark a frame empty when its file hasn't been supplied yet
+    document.querySelectorAll(".bs-media img").forEach(function (img) {
+      var fig = img.closest(".bs-media");
+      function missing() { fig.classList.add("is-missing"); }
+      if (!img.getAttribute("src")) return missing();
+      if (img.complete && img.naturalWidth === 0) missing();
+      img.addEventListener("error", missing);
+      img.addEventListener("load", function () { fig.classList.remove("is-missing"); });
+    });
+
     // Mobile menu toggle
     document.querySelectorAll(".bs-nav-toggle").forEach(function (btn) {
       var nav = document.getElementById(btn.getAttribute("aria-controls"));
