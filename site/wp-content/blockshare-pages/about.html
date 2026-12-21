@@ -1,51 +1,165 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About — Block Share</title>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-    <style>
-        :root{--forest:#0f2b1d;--forest-light:#163d2a;--navy:#1E4D7B;--navy-dark:#153a5e;--slate:#2c3e50;--gold:#f9a825;--gold-dim:#c8891e;--gold-light:#fdd835;--cream:#faf6f0;--cream-dark:#f0ebe3;--text:#1a1a1a;--text-light:#555;--text-muted:#888;--green:#4caf50;--w10:rgba(255,255,255,.1);--w15:rgba(255,255,255,.15);--w60:rgba(255,255,255,.6);--w80:rgba(255,255,255,.8);--w85:rgba(255,255,255,.85)}
-        *{margin:0;padding:0;box-sizing:border-box}body{font-family:'DM Sans',sans-serif;line-height:1.6;color:var(--text);background:var(--cream);padding-top:56px!important}h1,h2,h3{font-family:'DM Serif Display',serif;font-weight:400}
-        .section{padding:5rem 2rem}.section-inner{max-width:1000px;margin:0 auto}.eyebrow{font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--gold-dim);margin-bottom:.75rem}.section-light{background:var(--cream)}.section-warm{background:var(--cream-dark)}.section-forest{background:var(--forest);color:#fff}.section-forest .eyebrow{color:var(--gold)}.section-navy{background:linear-gradient(135deg,var(--navy) 0%,var(--slate) 100%);color:#fff}.section-navy .eyebrow{color:var(--gold)}
-        .btn-gold{background:var(--gold);color:var(--forest);padding:.85rem 2rem;border-radius:8px;font-weight:600;text-decoration:none;font-size:.95rem;display:inline-flex;align-items:center;gap:.5rem}.btn-ghost{border:1.5px solid var(--w60);color:#fff;padding:.85rem 2rem;border-radius:8px;font-weight:500;text-decoration:none;font-size:.95rem}
-        .hero{background:linear-gradient(135deg,var(--navy) 0%,var(--slate) 100%);color:#fff;padding:5rem 2rem;text-align:center}.hero-inner{max-width:800px;margin:0 auto}.hero .eyebrow{color:var(--gold);justify-content:center;display:flex;align-items:center;gap:.5rem}.hero .eyebrow::before{content:'';width:24px;height:2px;background:var(--gold)}.hero h1{font-size:3.2rem;margin-bottom:1.25rem}.hero h1 em{font-style:italic;color:var(--gold)}.hero p{font-size:1.15rem;color:var(--w85);max-width:650px;margin:0 auto;line-height:1.7}
-        .story p{color:var(--text-light);margin-bottom:1.25rem;font-size:1.05rem;line-height:1.8}
-        .pullquote{background:var(--cream-dark);border-left:4px solid var(--gold);padding:1.5rem 2rem;margin:2rem 0;border-radius:0 12px 12px 0}.pullquote p{font-family:'DM Serif Display',serif;font-size:1.25rem;color:var(--forest);margin:0;font-style:italic;line-height:1.5}.pullquote cite{display:block;font-family:'DM Sans',sans-serif;font-size:.85rem;color:var(--text-muted);font-style:normal;margin-top:.75rem}
-        .diff-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:2.5rem}.diff-card{background:var(--w10);border:1px solid var(--w15);border-radius:12px;padding:2rem}.diff-label{font-family:'JetBrains Mono',monospace;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;font-weight:600;margin-bottom:.75rem}.diff-card.them .diff-label{color:#ef9a9a}.diff-card.us .diff-label{color:var(--gold)}.diff-card h3{font-size:1.1rem;margin-bottom:.75rem;color:#fff}.diff-card ul{list-style:none}.diff-card li{font-size:.85rem;color:var(--w85);padding:.3rem 0}.diff-card.them li::before{content:"✗ ";color:#ef9a9a;font-weight:700}.diff-card.us li::before{content:"✓ ";color:var(--gold);font-weight:700}
-        .principle-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:2.5rem}.principle-card{text-align:center;padding:2rem 1.5rem;background:#fff;border-radius:12px;border:1px solid #e8e4de}.principle-card .p-icon{font-size:2rem;margin-bottom:.75rem}.principle-card h3{font-size:1.05rem;color:var(--text);margin-bottom:.5rem}.principle-card p{font-size:.85rem;color:var(--text-light);line-height:1.6}
-        .thinker-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-top:2.5rem}.thinker-card{display:flex;gap:1rem;align-items:start;background:var(--w10);border:1px solid var(--w15);border-radius:10px;padding:1.25rem}.thinker-avatar{width:48px;height:48px;border-radius:50%;background:var(--gold);color:var(--forest);display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-weight:700;flex-shrink:0;font-size:1rem}.thinker-card h4{font-family:'DM Sans',sans-serif;font-size:.95rem;color:#fff;font-weight:600;margin-bottom:.15rem}.thinker-card .work{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--gold);font-weight:500;margin-bottom:.35rem}.thinker-card p{font-size:.8rem;color:var(--w85)}
-        .tl-items{max-width:700px;margin:2rem auto 0}.tl-item{display:flex;gap:1.5rem;margin-bottom:2rem}.tl-year{font-family:'JetBrains Mono',monospace;font-weight:600;color:var(--gold-dim);font-size:1rem;min-width:55px;text-align:right;padding-top:.2rem}.tl-content{border-left:3px solid #e8e4de;padding-left:1.5rem}.tl-content h4{font-family:'DM Sans',sans-serif;font-size:1rem;color:var(--text);margin-bottom:.2rem;font-weight:600}.tl-content p{font-size:.9rem;color:var(--text-light)}
-        .num-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin-top:2.5rem}.num-item{text-align:center}.num-item .big{font-family:'JetBrains Mono',monospace;font-size:2.2rem;font-weight:600;color:var(--gold)}.num-item .label{font-size:.85rem;color:var(--w85);margin-top:.25rem}
-        .cta-section{padding:5rem 2rem;text-align:center;position:relative}.cta-section::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:100px;height:3px;background:var(--gold)}.cta-inner{max-width:600px;margin:0 auto}.cta-inner h2{color:#fff;font-size:2.2rem;margin-bottom:1rem}.cta-inner p{color:var(--w85);margin-bottom:2.5rem}.cta-buttons{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
-        @media(max-width:900px){.hero h1{font-size:2.4rem}.diff-grid,.thinker-grid{grid-template-columns:1fr}.principle-grid{grid-template-columns:1fr}.num-grid{grid-template-columns:repeat(2,1fr)}}
-        @media(max-width:600px){.hero h1{font-size:2rem}}
-    
-        .bs-mobile-overlay{display:none!important}.bs-mobile-overlay.active{display:flex!important}
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Block Share</title>
+<meta name="description" content="Block Share is a community-built economic system that puts neighbourhood power back with the people who live there. Fifteen years in the making, based in False Creek South, Vancouver.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/wp-content/uploads/bs-shared/v3/bs-site.css?v=1">
+<style>
+  .ab-compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:32px}
+  .ab-compare ul{margin:12px 0 0;padding-left:20px}
+  .ab-compare li{margin-bottom:8px}
+  .ab-compare .ab-us{border:2px solid var(--bs-ink)}
+  .ab-thinker{display:flex;gap:16px;align-items:flex-start}
+  .ab-initials{flex:none;width:48px;height:48px;border-radius:50%;border:1px solid var(--bs-line);display:flex;align-items:center;justify-content:center;font:700 15px Figtree,sans-serif;color:var(--bs-deep)}
+  .ab-time{list-style:none;margin:32px 0 0;padding:0}
+  .ab-time li{display:grid;grid-template-columns:88px 1fr;gap:20px;padding:20px 0;border-top:1px solid var(--bs-line)}
+  .ab-time li:last-child{border-bottom:1px solid var(--bs-line)}
+  .ab-year{font:800 22px/1.2 Figtree,sans-serif}
+  .ab-nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px;margin-top:32px}
+  @media (max-width:600px){.ab-time li{grid-template-columns:64px 1fr;gap:12px}}
+</style>
 </head>
-<body>
-    <nav id="bs-nav"></nav>
+<body class="bs3">
+<div id="bs-site-header"></div>
 
-    <section class="hero"><div class="hero-inner"><div class="eyebrow">Our Story</div><h1>The <em>3rd Way</em></h1><p>Neither government programme nor corporate platform. Block Share is a community-built economic system that puts neighbourhood power back where it belongs — in the hands of the people who live there.</p></div></section>
+<main id="main">
 
-    <section class="section section-light"><div class="section-inner"><div class="eyebrow">The Beginning</div><h2 style="font-size:2.2rem;">Fifteen years of building alternatives.</h2><div class="story" style="margin-top:2rem;"><p>Block Share began with a simple observation: the average Vancouver city block has $2.4 million flowing through it every year — money earned by residents, spent on goods and services, invested in assets. Yet almost none of that economic power is visible to the people who generate it, and almost all of it flows outward to corporations, landlords, and distant supply chains.</p><p>What if communities could see their own economic power? What if they could redirect even 5% of that spending — about $120,000 per block — into locally-controlled systems for sharing, group purchasing, and community investment?</p><div class="pullquote"><p>"It is no longer a question of whether we should have an alternative to the extractive economy. It is a question of whether we can build one fast enough."</p><cite>— inspired by E.F. Schumacher, Small is Beautiful</cite></div><p>Over fifteen years, this question evolved into a practical system. Starting with an exotic car sharing network that demonstrated trust-based peer-to-peer access at scale, Block Share grew into a platform for hyper-local resource sharing, group food purchasing, and complementary currency — all anchored at the block level where neighbours already know and trust each other.</p></div></div></section>
+  <section class="bs-section">
+    <div class="bs-wrap bs-split">
+      <div>
+        <span class="bs-label">Our story · The 3rd Way</span>
+        <h1>Your block, run by the people who live on it.</h1>
+        <p class="bs-lede" style="margin-top:20px">Neither government programme nor corporate platform. Block Share is a community-built economic system that puts neighbourhood power back where it belongs: with the people who live there.</p>
+        <div class="bs-btns">
+          <a class="bs-btn" href="/join-block/">Find your block</a>
+          <a class="bs-btn bs-btn-line" href="/become-host/">Become a host</a>
+        </div>
+      </div>
+      <figure class="bs-fig">
+        <img class="bs-photo" src="/wp-content/uploads/bs-shared/home/why-the-block.jpg" alt="Autumn leaves on the path through a False Creek South courtyard, between low-rise homes" style="aspect-ratio:3/2">
+        <figcaption>False Creek South, where Block Share started.</figcaption>
+      </figure>
+    </div>
+  </section>
 
-    <section class="section section-forest"><div class="section-inner" style="max-width:1100px;"><div class="eyebrow">The Contrast</div><h2 style="font-size:2.2rem;">What makes this different.</h2><div class="diff-grid"><div class="diff-card them"><div class="diff-label">Extractive Platforms</div><h3>The Corporate Sharing Economy</h3><ul><li>Silicon Valley ownership, global shareholders</li><li>Algorithms set prices, extract commissions</li><li>Users are products, data is harvested</li><li>No community connection required</li><li>Profits leave the neighbourhood</li><li>Race to the bottom on trust and price</li></ul></div><div class="diff-card us"><div class="diff-label">Block Share</div><h3>The Community Economy</h3><ul><li>Community-owned, neighbourhood-governed</li><li>Hosts set terms, no commissions or fees</li><li>Members are participants, data stays local</li><li>Built on real-world neighbour relationships</li><li>Value circulates within the block</li><li>Trust deepens with every interaction</li></ul></div></div></div></section>
+  <section class="bs-section">
+    <div class="bs-wrap bs-read">
+      <h2>Fifteen years of building alternatives</h2>
+      <p style="margin-top:20px">Block Share began with a simple observation: the average Vancouver city block has $2.4 million flowing through it every year: money earned by residents, spent on goods and services, invested in assets. Yet almost none of that economic power is visible to the people who generate it, and almost all of it flows outward to corporations, landlords and distant supply chains.</p>
+      <p>What if communities could see their own economic power? What if they could redirect even 5% of that spending, about $120,000 per block, into locally controlled systems for sharing, group purchasing and community investment?</p>
+      <blockquote class="bs-quote">
+        <p>"It is no longer a question of whether we should have an alternative to the extractive economy. It is a question of whether we can build one fast enough."</p>
+        <cite>Inspired by E.F. Schumacher, Small is Beautiful</cite>
+      </blockquote>
+      <p>Over fifteen years, this question became a practical system. Starting with an exotic car sharing network that showed trust-based peer-to-peer access works at scale, Block Share grew into a platform for hyper-local resource sharing, group food purchasing and complementary currency, all anchored at the block level where neighbours already know and trust each other.</p>
+    </div>
+  </section>
 
-    <section class="section section-light"><div class="section-inner" style="max-width:1100px;"><div class="eyebrow">Foundation</div><h2 style="font-size:2.2rem;">Six founding principles.</h2><div class="principle-grid"><div class="principle-card"><div class="p-icon">📏</div><h3>Human Scale</h3><p>40 to 100 households per block. Small enough to trust, large enough to matter.</p></div><div class="principle-card"><div class="p-icon">👀</div><h3>Visible Power</h3><p>The Block Budget makes invisible economic flows visible. $2.4M per block, now quantified.</p></div><div class="principle-card"><div class="p-icon">🔄</div><h3>Circulation Over Accumulation</h3><p>Demurrage, sharing, group purchasing — every mechanism favours flow over hoarding.</p></div><div class="principle-card"><div class="p-icon">🏘️</div><h3>Subsidiarity</h3><p>Decisions at the lowest effective level. Block for sharing, SuperBlock for logistics, neighbourhood for governance.</p></div><div class="principle-card"><div class="p-icon">🌱</div><h3>Ecological Integrity</h3><p>Less production, less shipping, less waste. Every shared item is one less manufactured.</p></div><div class="principle-card"><div class="p-icon">⚖️</div><h3>Fair-Share Economics</h3><p>No profit extraction. Hosts earn CC. Surplus goes to community reserve. Everyone benefits.</p></div></div></div></section>
+  <section class="bs-section bs-wash">
+    <div class="bs-wrap">
+      <h2>What makes this different</h2>
+      <div class="ab-compare">
+        <div class="bs-card">
+          <span class="bs-label">Extractive platforms</span>
+          <h3>The corporate sharing economy</h3>
+          <ul>
+            <li>Silicon Valley ownership, global shareholders</li>
+            <li>Algorithms set prices and take commissions</li>
+            <li>Users are the product; data is harvested</li>
+            <li>No community connection required</li>
+            <li>Profits leave the neighbourhood</li>
+            <li>A race to the bottom on trust and price</li>
+          </ul>
+        </div>
+        <div class="bs-card ab-us">
+          <span class="bs-label">Block Share</span>
+          <h3>The community economy</h3>
+          <ul>
+            <li>Community-owned, neighbourhood-governed</li>
+            <li>Hosts set terms; no commissions or fees</li>
+            <li>Members are participants; data stays local</li>
+            <li>Built on real neighbour relationships</li>
+            <li>Value circulates within the block</li>
+            <li>Trust deepens with every exchange</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <section class="section section-navy"><div class="section-inner" style="max-width:1100px;"><div class="eyebrow">Intellectual Roots</div><h2 style="font-size:2.2rem;">Standing on shoulders.</h2><p style="color:var(--w85);margin-top:.5rem;">Block Share draws from decades of research and practice in community economics.</p><div class="thinker-grid"><div class="thinker-card"><div class="thinker-avatar">EF</div><div><h4>E.F. Schumacher</h4><div class="work">Small is Beautiful</div><p>The foundational insight that economic systems must be human-scaled to serve human needs.</p></div></div><div class="thinker-card"><div class="thinker-avatar">TG</div><div><h4>Thomas Greco</h4><div class="work">The End of Money</div><p>Theory and practice of complementary currencies and mutual credit systems.</p></div></div><div class="thinker-card"><div class="thinker-avatar">RS</div><div><h4>Robert Swann</h4><div class="work">Community Land Trust pioneer</div><p>Demonstrated that land can be held in trust for community benefit, not private speculation.</p></div></div><div class="thinker-card"><div class="thinker-avatar">EO</div><div><h4>Elinor Ostrom</h4><div class="work">Governing the Commons</div><p>Proved communities can self-govern shared resources without state or market intervention.</p></div></div></div></div></section>
+  <section class="bs-section">
+    <div class="bs-wrap">
+      <h2>Six founding principles</h2>
+      <div class="bs-grid-3" style="margin-top:32px">
+        <div class="bs-card"><h3>Human scale</h3><p>40 to 100 households per block. Small enough to trust, large enough to matter.</p></div>
+        <div class="bs-card"><h3>Visible power</h3><p>The Block Budget makes invisible economic flows visible: $2.4M per block, now quantified.</p></div>
+        <div class="bs-card"><h3>Circulation over accumulation</h3><p>Demurrage, sharing, group purchasing. Every mechanism favours flow over hoarding.</p></div>
+        <div class="bs-card"><h3>Subsidiarity</h3><p>Decisions at the lowest effective level: block for sharing, SuperBlock for logistics, neighbourhood for governance.</p></div>
+        <div class="bs-card"><h3>Ecological integrity</h3><p>Less production, less shipping, less waste. Every shared item is one less manufactured.</p></div>
+        <div class="bs-card"><h3>Fair-share economics</h3><p>No profit extraction. Hosts earn Community Credits. Surplus goes to the community reserve.</p></div>
+      </div>
+    </div>
+  </section>
 
-    <section class="section section-warm"><div class="section-inner"><div class="eyebrow">Journey</div><h2 style="font-size:2.2rem;">Our timeline.</h2><div class="tl-items"><div class="tl-item"><div class="tl-year">2009</div><div class="tl-content"><h4>Exotic Car Share Launches</h4><p>Proof of concept: trust-based peer-to-peer sharing of high-value assets. Ran 16 years with zero losses.</p></div></div><div class="tl-item"><div class="tl-year">2018</div><div class="tl-content"><h4>Block Share Concept</h4><p>Applying the car-share trust model to neighbourhood-level resource sharing. First pool at Harbour Terrace.</p></div></div><div class="tl-item"><div class="tl-year">2024</div><div class="tl-content"><h4>Community Credits &amp; Beef Collective</h4><p>Launched CC as a points program. Group food purchasing begins. Block Budget Explorer maps 5,806 blocks.</p></div></div><div class="tl-item"><div class="tl-year">2025</div><div class="tl-content"><h4>The Art of Money</h4><p>$5M participatory art initiative exploring community currency through public engagement.</p></div></div><div class="tl-item"><div class="tl-year">2026</div><div class="tl-content"><h4>Platform Launch</h4><p>Digital onboarding, Block Survey, CC wallet, and full Block Share platform live at app.blockshare.ca.</p></div></div></div></div></section>
+  <section class="bs-section">
+    <div class="bs-wrap">
+      <h2>Standing on shoulders</h2>
+      <p style="margin-top:12px">Block Share draws on decades of research and practice in community economics.</p>
+      <div class="bs-grid-2" style="margin-top:28px">
+        <div class="bs-card ab-thinker"><span class="ab-initials" aria-hidden="true">EF</span><div><h4>E.F. Schumacher</h4><p class="bs-small" style="margin:2px 0 8px">Small is Beautiful</p><p>Economic systems must be human-scaled to serve human needs.</p></div></div>
+        <div class="bs-card ab-thinker"><span class="ab-initials" aria-hidden="true">TG</span><div><h4>Thomas Greco</h4><p class="bs-small" style="margin:2px 0 8px">The End of Money</p><p>The theory and practice of complementary currencies and mutual credit.</p></div></div>
+        <div class="bs-card ab-thinker"><span class="ab-initials" aria-hidden="true">RS</span><div><h4>Robert Swann</h4><p class="bs-small" style="margin:2px 0 8px">Community land trust pioneer</p><p>Land can be held in trust for community benefit, not private speculation.</p></div></div>
+        <div class="bs-card ab-thinker"><span class="ab-initials" aria-hidden="true">EO</span><div><h4>Elinor Ostrom</h4><p class="bs-small" style="margin:2px 0 8px">Governing the Commons</p><p>Communities can self-govern shared resources without state or market control.</p></div></div>
+      </div>
+    </div>
+  </section>
 
-    <section class="section section-forest"><div class="section-inner" style="max-width:1100px;"><div class="eyebrow">Scale</div><h2 style="font-size:2.2rem;">By the numbers.</h2><div class="num-grid"><div class="num-item"><div class="big">5,806</div><div class="label">Vancouver blocks mapped</div></div><div class="num-item"><div class="big">$2.4M</div><div class="label">average block budget</div></div><div class="num-item"><div class="big">15+</div><div class="label">years of research</div></div><div class="num-item"><div class="big">22</div><div class="label">neighbourhoods covered</div></div></div></div></section>
+  <section class="bs-section">
+    <div class="bs-wrap bs-read">
+      <h2>Our timeline</h2>
+      <ol class="ab-time">
+        <li><span class="ab-year">2009</span><div><h4>Exotic car share launches</h4><p style="margin:4px 0 0">Proof of concept for trust-based peer-to-peer sharing of high-value assets. Ran 16 years with zero losses.</p></div></li>
+        <li><span class="ab-year">2018</span><div><h4>Block Share concept</h4><p style="margin:4px 0 0">The car-share trust model applied to neighbourhood resource sharing. First pool at Harbour Terrace.</p></div></li>
+        <li><span class="ab-year">2024</span><div><h4>Community Credits and group food buying</h4><p style="margin:4px 0 0">Community Credits launch as a points program. Group food purchasing begins. The Block Budget Explorer maps 5,806 blocks.</p></div></li>
+        <li><span class="ab-year">2025</span><div><h4>The Art of Money</h4><p style="margin:4px 0 0">A $5M participatory art initiative exploring community currency through public engagement.</p></div></li>
+        <li><span class="ab-year">2026</span><div><h4>Platform launch</h4><p style="margin:4px 0 0">Digital onboarding, the Block Survey, the Community Credits wallet and the full Block Share platform go live at app.blockshare.ca.</p></div></li>
+      </ol>
+    </div>
+  </section>
 
-    <section class="cta-section section-navy"><div class="cta-inner"><h2>Join the movement.</h2><p>Every block has a budget. Every neighbour has something to share. Find your block and start building.</p><div class="cta-buttons"><a href="/onboarding/" class="btn-gold">Find Your Block →</a><a href="/become-host/" class="btn-ghost">Become a Host</a></div></div></section>
+  <section class="bs-section bs-wash">
+    <div class="bs-wrap">
+      <h2>By the numbers</h2>
+      <div class="ab-nums">
+        <div><span class="bs-num">5,806</span><span>Vancouver blocks mapped</span></div>
+        <div><span class="bs-num">$2.4M</span><span>average block budget</span></div>
+        <div><span class="bs-num">15+</span><span>years of research</span></div>
+        <div><span class="bs-num">22</span><span>neighbourhoods covered</span></div>
+      </div>
+    </div>
+  </section>
 
-    <!-- FOOTER injected by bs-nav-footer.js -->
-    <footer id="bs-footer"></footer>
+  <section class="bs-section">
+    <div class="bs-wrap bs-split">
+      <div>
+        <h2>Start with your own block</h2>
+        <p style="margin-top:12px;max-width:46ch">Every block has a budget. Every neighbour has something to share. Find yours and see what's already there.</p>
+      </div>
+      <div class="bs-btns" style="justify-content:flex-end;margin-top:0">
+        <a class="bs-btn" href="/join-block/">Find your block</a>
+        <a class="bs-btn bs-btn-line" href="/ward-stirrat-biography/">Meet the founder</a>
+      </div>
+    </div>
+  </section>
 
-    <!-- Shared nav/footer injector -->
-    <script src="/wp-content/uploads/bs-shared/bs-nav-footer.js?v=7"></script>
+</main>
+
+<div id="bs-site-footer"></div>
+<script src="/wp-content/uploads/bs-shared/v3/bs-site.js?v=1"></script>
+</body>
+</html>

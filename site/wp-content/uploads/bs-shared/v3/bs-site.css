@@ -1,0 +1,178 @@
+/* Block Share site styles v3 (Dec 2026 redesign)
+   Load on redesigned pages only, together with bs-site.js.
+   Rules: inside pages are plain white with hairline-border cards; the tint
+   is used on buttons only. The door frame (.bs-frame) is for landing pages,
+   campaign heroes and the "You're in" moment. */
+
+:root{
+  --bs-tint:#5FCFE0;          /* Block Share cyan: buttons and frames */
+  --bs-tint-soft:#A8E6EF;     /* "You're in" frame */
+  --bs-tint-wash:#F2FBFC;     /* very light band, used sparingly */
+  --bs-ink:#1F2A30;           /* body text */
+  --bs-deep:#0E4A53;          /* small labels, links on hover */
+  --bs-muted:#55636B;
+  --bs-line:#DCE8EB;          /* hairline borders */
+  --bs-paper:#ffffff;
+  --bs-orange:#FFAA5C;        /* Community's */
+  --bs-radius:14px;
+  --bs-max:1200px;
+  --bs-read:720px;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body.bs3{
+  margin:0;background:var(--bs-paper);color:var(--bs-ink);
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:17px;line-height:1.6;
+}
+.bs3 img{max-width:100%;height:auto}
+.bs3 a{color:var(--bs-ink);text-decoration-thickness:1px;text-underline-offset:3px}
+.bs3 a:hover{color:var(--bs-deep)}
+.bs3 h1,.bs3 h2,.bs3 h3,.bs3 h4{font-family:Figtree,Inter,sans-serif;color:var(--bs-ink);margin:0}
+.bs3 h1{font-weight:800;font-size:clamp(36px,5.2vw,52px);line-height:1.06;letter-spacing:-.01em}
+.bs3 h2{font-weight:800;font-size:clamp(26px,3.4vw,34px);line-height:1.12}
+.bs3 h3{font-weight:700;font-size:20px;line-height:1.25}
+.bs3 h4{font-weight:700;font-size:17px;line-height:1.3}
+.bs3 p{margin:0 0 1em}
+.bs3 :focus-visible{outline:3px solid var(--bs-deep);outline-offset:2px}
+
+/* ── Layout ── */
+.bs-wrap{max-width:var(--bs-max);margin:0 auto;padding:0 24px}
+.bs-read{max-width:var(--bs-read)}
+.bs-section{padding:64px 0}
+.bs-section + .bs-section{border-top:1px solid var(--bs-line)}
+.bs-section.bs-wash{background:var(--bs-tint-wash);border-top:0}
+.bs-section.bs-wash + .bs-section{border-top:0}
+.bs-lede{font-size:19px;max-width:38ch}
+.bs-label{display:block;margin:0 0 10px;font-size:15px;font-weight:600;color:var(--bs-deep)}
+.bs-small{font-size:14px;color:var(--bs-muted)}
+.bs-split{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+.bs-split > *{flex:1 1 380px;min-width:0}
+.bs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px}
+.bs-grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+.bs-grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
+.bs-stack > * + *{margin-top:16px}
+
+/* ── Buttons: the only place the tint lives on inside pages ── */
+.bs-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:14px 24px;background:var(--bs-tint);color:var(--bs-ink)!important;
+  font:600 16px/1.2 Inter,sans-serif;text-decoration:none!important;border:0;cursor:pointer;
+  min-height:48px}
+.bs-btn:hover{background:#4FC3D6}
+.bs-btn-line{background:transparent;border:2px solid var(--bs-tint);padding:12px 22px}
+.bs-btn-line:hover{background:var(--bs-tint-wash)}
+.bs-btn-white{background:#fff;border-radius:10px}
+.bs-btn-white:hover{background:#fff;box-shadow:0 0 0 2px var(--bs-ink) inset}
+.bs-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+
+/* ── Hairline cards ── */
+.bs-card{border:1px solid var(--bs-line);border-radius:var(--bs-radius);padding:24px;background:#fff}
+.bs-card h3{margin-bottom:6px}
+.bs-card p:last-child{margin-bottom:0}
+.bs-card .bs-label{margin-bottom:6px;font-size:14px}
+
+/* ── Offer → Action → Result → Why → Next ladder ── */
+.bs-ladder{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:14px}
+.bs-ladder li{display:flex;gap:16px;align-items:baseline}
+.bs-ladder li > span:first-child{flex:none;width:112px;font-weight:600;font-size:14px;color:var(--bs-deep)}
+.bs-ladder .bs-why{font-family:Figtree,sans-serif;font-weight:700;font-size:19px}
+
+/* ── Door frame (landing heroes, ads, "You're in") ── */
+.bs-frame{position:relative;background:var(--bs-tint);padding:18px 18px 0}
+.bs-frame > img,.bs-frame > .bs-frame-inner{display:block;width:100%;border-radius:16px}
+.bs-frame > img{height:440px;object-fit:cover}
+.bs-frame-inner{background:#fff;padding:48px 24px 28px;text-align:center}
+.bs-frame .bs-keystone{position:absolute;top:18px;left:50%;transform:translateX(-50%);
+  width:64px;height:44px;background:inherit;border-radius:0 0 16px 16px;
+  display:flex;align-items:center;justify-content:center}
+.bs-frame .bs-sill{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;
+  gap:8px 16px;padding:16px 4px 18px}
+.bs-frame .bs-sill p{margin:0}
+.bs-frame.bs-soft{background:var(--bs-tint-soft)}
+@media (max-width:600px){
+  .bs-frame{padding:10px 10px 0}
+  .bs-frame > img{height:300px}
+  .bs-frame .bs-keystone{top:10px;width:52px;height:36px}
+}
+
+/* ── Plain photo on inside pages ── */
+.bs-photo{display:block;width:100%;border-radius:var(--bs-radius);object-fit:cover}
+figure.bs-fig{margin:0}
+figure.bs-fig figcaption{margin-top:8px;font-size:14px;color:var(--bs-muted)}
+
+/* ── Forms ── */
+.bs-form .bs-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.bs-form .bs-field{display:flex;flex-direction:column}
+.bs-form .bs-field.bs-full{grid-column:1/-1}
+.bs-form label{font-size:14px;font-weight:600;margin-bottom:6px}
+.bs-form input[type=text],.bs-form input[type=email],.bs-form input[type=tel],.bs-form textarea{
+  font:16px/1.4 Inter,sans-serif;padding:12px 14px;border:1px solid #B9CCD1;border-radius:8px;background:#fff;color:var(--bs-ink)}
+.bs-form textarea{resize:vertical}
+.bs-form input:focus,.bs-form textarea:focus{outline:3px solid var(--bs-tint);outline-offset:0;border-color:var(--bs-deep)}
+.bs-check{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin:14px 0}
+.bs-check input{margin-top:4px;width:18px;height:18px;flex:none;accent-color:var(--bs-deep)}
+@media (max-width:600px){.bs-form .bs-row{grid-template-columns:1fr}}
+
+/* ── Tables ── */
+.bs-table{width:100%;border-collapse:collapse;font-size:16px}
+.bs-table th{text-align:left;font-size:14px;font-weight:600;color:var(--bs-deep);border-bottom:1px solid var(--bs-ink);padding:10px 8px}
+.bs-table td{padding:12px 8px;border-bottom:1px solid var(--bs-line);vertical-align:top}
+
+/* ── Quote ── */
+.bs-quote{margin:28px 0;padding:0 0 0 20px;border-left:3px solid var(--bs-tint)}
+.bs-quote p{font-family:Figtree,sans-serif;font-weight:700;font-size:22px;line-height:1.35;margin:0}
+.bs-quote cite{display:block;margin-top:8px;font-style:normal;font-size:14px;color:var(--bs-muted)}
+
+/* ── Numbers ── */
+.bs-num{font-family:Figtree,sans-serif;font-weight:800;font-size:40px;line-height:1;display:block}
+.bs-num + span{display:block;margin-top:6px;font-size:15px;color:var(--bs-muted)}
+
+/* ═════════ Header / nav (built by bs-site.js) ═════════ */
+.bs-head{border-bottom:1px solid var(--bs-line);background:#fff;position:relative;z-index:1000}
+.bs-head-in{max-width:var(--bs-max);margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.bs-home{display:flex;align-items:center;justify-content:center;width:48px;height:48px;background:var(--bs-tint);flex:none}
+.bs-home:hover{background:#4FC3D6}
+.bs-nav{display:flex;align-items:center;gap:4px 8px;font-size:15px;font-weight:500}
+.bs-nav > .bs-item{position:relative}
+.bs-nav .bs-top{display:inline-flex;align-items:center;gap:6px;padding:12px 10px;background:none;border:0;
+  font:inherit;color:var(--bs-ink);cursor:pointer;text-decoration:none}
+.bs-nav .bs-top:hover,.bs-nav .bs-top[aria-expanded=true]{color:var(--bs-deep)}
+.bs-nav .bs-top[aria-current=page]{box-shadow:inset 0 -2px 0 var(--bs-tint)}
+.bs-nav .bs-top svg{transition:transform .15s}
+.bs-nav .bs-top[aria-expanded=true] svg{transform:rotate(180deg)}
+.bs-drop{display:none;position:absolute;top:100%;left:0;min-width:260px;background:#fff;
+  border:1px solid var(--bs-line);border-radius:12px;padding:8px;box-shadow:0 10px 30px rgba(31,42,48,.08)}
+.bs-drop.bs-open{display:block}
+.bs-drop a{display:block;padding:10px 12px;border-radius:8px;text-decoration:none;font-size:15px}
+.bs-drop a:hover{background:var(--bs-tint-wash)}
+.bs-drop a small{display:block;font-size:13px;color:var(--bs-muted);font-weight:400}
+.bs-drop a[aria-current=page]{background:var(--bs-tint-wash);font-weight:600}
+.bs-join{margin-left:8px}
+.bs-burger{display:none;width:48px;height:48px;border:1px solid var(--bs-line);background:#fff;cursor:pointer;align-items:center;justify-content:center}
+@media (max-width:900px){
+  .bs-burger{display:inline-flex}
+  .bs-nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--bs-line);
+    flex-direction:column;align-items:stretch;padding:8px 16px 20px}
+  .bs-nav.bs-open{display:flex}
+  .bs-nav .bs-top{width:100%;justify-content:space-between;padding:14px 4px;border-bottom:1px solid var(--bs-line)}
+  .bs-drop{position:static;box-shadow:none;border:0;padding:4px 0 8px 8px;min-width:0}
+  .bs-join{margin:16px 0 0}
+}
+
+/* ═════════ Footer ═════════ */
+.bs-foot{border-top:1px solid var(--bs-line);margin-top:0}
+.bs-foot-cta{max-width:var(--bs-max);margin:0 auto;padding:40px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid var(--bs-line)}
+.bs-foot-cta p{margin:0}
+.bs-foot-cta .bs-big{font-family:Figtree,sans-serif;font-weight:700;font-size:22px}
+.bs-foot-cta .bs-btn{background:var(--bs-orange)}
+.bs-foot-cta .bs-btn:hover{background:#FF9C40}
+.bs-foot-in{max-width:var(--bs-max);margin:0 auto;padding:40px 24px 48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:28px;font-size:15px}
+.bs-foot h4{font-size:15px;margin-bottom:10px}
+.bs-foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.bs-foot a{text-decoration:none}
+.bs-foot a:hover{text-decoration:underline}
+.bs-foot-base{max-width:var(--bs-max);margin:0 auto;padding:0 24px 32px;font-size:14px;color:var(--bs-muted)}
+
+.bs-skip{position:absolute;left:-9999px;top:0}
+.bs-skip:focus{left:16px;top:16px;z-index:2000;background:#fff;padding:10px 14px;border:2px solid var(--bs-ink)}

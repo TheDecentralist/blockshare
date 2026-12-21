@@ -1,10 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Block Share: Vancouver Block Budget Data Explorer</title>
+<title>Block Budget Explorer — Block Share</title>
+<meta name="description" content="Click any of Vancouver's 5,806 blocks to see its buying power, voters and hours, and what keeping 5% local would do.">
 <style>
 /* required styles */
 
@@ -669,385 +669,261 @@ svg.leaflet-image-layer.leaflet-interactive path {
 	}
 
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/wp-content/uploads/bs-shared/v3/bs-site.css?v=1">
 <style>
-/* ── Block Share Block Budget Explorer – custom styles ── */
-*{margin:0;padding:0;box-sizing:border-box}
-html{height:auto;min-height:100%}
-body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:#0f1923;color:#e0e0e0;
-     /* SCROLL FIX: page is scrollable; only the map div traps scroll */
-     overflow-y:auto;overflow-x:hidden;}
+/* ── Block Budget Explorer: map chrome, v3 light look ── */
+.bb-mapbox{max-width:var(--bs-max);margin:0 auto;padding:0 24px}
+#map-wrap{position:relative;height:72vh;min-height:480px;overflow:hidden;border:1px solid var(--bs-line);border-radius:var(--bs-radius)}
+#map{width:100%;height:100%;background:#F4F6F6}
+@media (max-width:700px){.bb-mapbox{padding:0}#map-wrap{border-radius:0;border-left:0;border-right:0}}
 
-/* ── MAP SECTION — fixed height so content below remains reachable ── */
-#map-wrap{
-  position:relative;
-  /* SCROLL FIX: capped at 72vh so tabs/footer below are visible & scrollable */
-  height:calc(100vh - 52px);
-  max-height:72vh;
-  overflow:hidden;
-}
-#map{width:100%;height:100%}
-
-/* ── FLOATING PANEL (draggable) ── */
-#fp{
-  position:absolute;
-  top:12px;right:12px;
-  width:300px;
-  background:rgba(13,27,44,.92);
-  backdrop-filter:blur(8px);
-  border:1px solid rgba(46,125,50,.7);
-  border-radius:10px;
-  box-shadow:0 4px 24px rgba(0,0,0,.6);
-  z-index:700;
-  font-size:12px;
-  user-select:none;
-  overflow:hidden;
-  transition:box-shadow .15s;
-}
-#fp.dragging{box-shadow:0 8px 32px rgba(0,0,0,.8);opacity:.96}
-#fp-handle{
-  background:linear-gradient(135deg,#1E4D7B,#0f2d4a);
-  padding:8px 12px;
-  display:flex;align-items:center;gap:8px;
-  cursor:grab;border-bottom:1px solid rgba(46,125,50,.5);
-}
+#fp{position:absolute;top:12px;right:12px;width:300px;background:#fff;border:1px solid var(--bs-line);border-radius:12px;
+  box-shadow:0 8px 24px rgba(31,42,48,.10);z-index:700;font-size:13px;user-select:none;overflow:hidden}
+#fp.dragging{box-shadow:0 12px 32px rgba(31,42,48,.18)}
+#fp-handle{padding:10px 12px;display:flex;align-items:center;gap:8px;cursor:grab;border-bottom:1px solid var(--bs-line)}
 #fp-handle:active{cursor:grabbing}
-#fp-handle .fp-title{flex:1;font-size:13px;font-weight:600;color:#fff}
-#fp-handle .fp-title span{color:#66bb6a;font-weight:400;font-size:11px;margin-left:6px}
-#fp-minimize{
-  background:none;border:none;color:#78909c;cursor:pointer;
-  font-size:16px;line-height:1;padding:0 2px;
-  transition:color .15s;
-}
-#fp-minimize:hover{color:#90caf9}
-
-/* Tab bar */
-#fp-tabs{
-  display:flex;border-bottom:1px solid rgba(46,125,50,.3);
-  background:rgba(0,0,0,.2);
-}
-.fp-tab{
-  flex:1;padding:6px 4px;text-align:center;
-  font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;
-  color:#546e7a;cursor:pointer;
-  border-bottom:2px solid transparent;
-  transition:color .15s,border-color .15s;
-}
-.fp-tab:hover{color:#90caf9}
-.fp-tab.active{color:#66bb6a;border-bottom-color:#66bb6a}
-
-/* Tab panels */
+#fp-handle .fp-title{flex:1;font:700 14px Figtree,sans-serif;color:var(--bs-ink)}
+#fp-handle .fp-title span{color:var(--bs-muted);font:400 12px Inter,sans-serif;margin-left:6px}
+#fp-minimize{background:none;border:1px solid var(--bs-line);border-radius:6px;width:28px;height:28px;color:var(--bs-ink);cursor:pointer;font-size:16px;line-height:1}
+#fp-tabs{display:flex;border-bottom:1px solid var(--bs-line)}
+.fp-tab{flex:1;padding:9px 4px;text-align:center;font-size:13px;font-weight:600;color:var(--bs-muted);cursor:pointer;border-bottom:3px solid transparent}
+.fp-tab:hover{color:var(--bs-ink)}
+.fp-tab.active{color:var(--bs-ink);border-bottom-color:var(--bs-tint)}
 .fp-panel{display:none;max-height:320px;overflow-y:auto}
 .fp-panel.active{display:block}
-
-/* Stats panel */
-#fp-stats{padding:10px 14px}
-.stat-row{display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.04)}
-.stat-row:last-child{border-bottom:none}
-.stat-label{color:#78909c;font-size:11px}
-.stat-val{color:#66bb6a;font-weight:700;font-size:13px}
-
-/* Income legend inside stats */
-.legend-section{margin-top:10px;padding-top:8px;border-top:1px solid rgba(46,125,50,.25)}
-.legend-section h4{font-size:10px;color:#66bb6a;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
-.li{display:flex;align-items:center;gap:7px;padding:2px 0;font-size:11px;color:#b0bec5}
-.ls{width:16px;height:10px;border-radius:2px;border:1px solid #444;flex-shrink:0;display:inline-block}
-
-/* Layers panel */
-#fp-layers{padding:10px 14px}
-.lyr-group{margin-bottom:10px}
+.fp-panel p{font-size:13px;line-height:1.55;margin:0 0 8px}
+.stat-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--bs-line)}
+.stat-row:last-of-type{border-bottom:none}
+.stat-label{color:var(--bs-muted)}
+.stat-val{font-weight:700;color:var(--bs-ink)}
+.legend-section{margin-top:10px;padding-top:10px;border-top:1px solid var(--bs-line)}
+.legend-section h4,.lyr-group h4{font:700 13px Figtree,sans-serif;margin:0 0 6px}
+.li{display:flex;align-items:center;gap:8px;padding:2px 0;font-size:12.5px}
+.ls{width:16px;height:10px;border-radius:2px;flex-shrink:0;display:inline-block}
+.lyr-group{margin-bottom:12px}
 .lyr-group:last-child{margin-bottom:0}
-.lyr-group h4{font-size:10px;color:#66bb6a;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px}
-.lt{display:flex;align-items:center;gap:7px;padding:3px 0;cursor:pointer;color:#b0bec5}
-.lt:hover{color:#fff}
-.lt input{accent-color:#66bb6a;width:13px;height:13px;flex-shrink:0}
-.sw{width:12px;height:12px;border-radius:2px;border:1px solid #555;flex-shrink:0;display:inline-block}
+.lt{display:flex;align-items:center;gap:8px;padding:4px 0;cursor:pointer}
+.lt input{accent-color:var(--bs-deep);width:16px;height:16px;flex-shrink:0}
+.sw{width:12px;height:12px;border-radius:2px;border:1px solid rgba(0,0,0,.2);flex-shrink:0;display:inline-block}
+.fp-note{padding:8px 14px 10px;border-top:1px solid var(--bs-line);font-size:11.5px;color:var(--bs-muted);line-height:1.4}
+#fp.minimized #fp-tabs,#fp.minimized .fp-panel,#fp.minimized .fp-note{display:none}
 
-/* About panel */
-#fp-about{padding:12px 14px}
-#fp-about h3{font-size:12px;color:#66bb6a;margin-bottom:6px;text-transform:uppercase;letter-spacing:.4px}
-#fp-about p{font-size:11px;color:#90caf9;line-height:1.6;margin-bottom:6px}
-#fp-about .step-list{margin-top:6px}
-.about-step{display:flex;gap:8px;align-items:flex-start;margin-bottom:7px}
-.about-step .num{background:#2E7D32;color:#fff;border-radius:50%;width:18px;height:18px;min-width:18px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;margin-top:1px}
-.about-step .txt{font-size:11px;color:#90caf9;line-height:1.4}
-.about-step .txt b{color:#fff;display:block}
-
-/* Data note */
-.fp-note{margin:0 14px 10px;padding:6px 8px;background:rgba(255,183,77,.08);border-left:2px solid #ffb74d;border-radius:0 4px 4px 0;font-size:10px;color:#b0bec5;line-height:1.4}
-
-/* Minimized state */
-#fp.minimized #fp-tabs,
-#fp.minimized .fp-panel,
-#fp.minimized .fp-note{display:none}
-
-/* ── MAP TITLE (top-left overlay) ── */
-#map-title{
-  position:absolute;top:10px;left:10px;z-index:600;
-  background:rgba(13,31,48,.85);backdrop-filter:blur(4px);
-  border:1px solid rgba(46,125,50,.5);border-radius:8px;
-  padding:8px 14px;max-width:300px;pointer-events:none;
+#map-title{position:absolute;top:12px;left:56px;z-index:600;background:#fff;border:1px solid var(--bs-line);border-radius:10px;padding:8px 14px;max-width:300px;pointer-events:none}
+#map-title h2{font:700 15px/1.2 Figtree,sans-serif}
+#map-title .su{font-size:12px;color:var(--bs-muted);margin-top:2px}
+@media (max-width:700px){
+  #fp{width:calc(100% - 20px);right:10px;top:auto;bottom:10px}
+  #fp .fp-panel{max-height:200px}
+  #map-title{display:none}
 }
-#map-title h1{font-size:14px;color:#fff;line-height:1.2;font-weight:600}
-#map-title h1 b{color:#66bb6a;font-weight:400}
-#map-title .su{font-size:9px;color:#90caf9;margin-top:2px}
 
-/* ── BELOW-MAP (scrollable page content below the map) ── */
-#below-map{
-  background:#0d1f30;
-  border-top:3px solid #2E7D32;
-  padding:20px 24px;
-  max-width:100%;
-}
-#below-map h2{font-size:13px;color:#66bb6a;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
-#below-map p{font-size:12px;color:#90caf9;line-height:1.7;margin-bottom:8px;max-width:860px}
-.bm-steps{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;max-width:900px}
-.bm-step{
-  display:flex;gap:10px;align-items:flex-start;
-  background:rgba(30,77,123,.2);border:1px solid rgba(30,77,123,.4);
-  border-radius:8px;padding:10px 12px;flex:1;min-width:180px;
-}
-.bm-step .num{background:#2E7D32;color:#fff;border-radius:50%;
-  width:22px;height:22px;min-width:22px;display:flex;align-items:center;justify-content:center;
-  font-size:11px;font-weight:700;flex-shrink:0}
-.bm-step .txt{font-size:11px;color:#90caf9;line-height:1.5}
-.bm-step .txt b{color:#fff;display:block;margin-bottom:2px}
+/* popups */
+.leaflet-container{font-family:Inter,system-ui,sans-serif}
+.bp{font-size:13px;max-width:340px;line-height:1.45;color:var(--bs-ink)}
+.bp h3{font:700 15px Figtree,sans-serif;margin:0 0 6px}
+.bp .pr{display:flex;justify-content:space-between;gap:12px;padding:2px 0}
+.bp .pl{color:var(--bs-muted)}.bp .pv{font-weight:600}
+.bp .dv{border-top:1px solid var(--bs-line);margin:4px 0}
+.bp .sh,.bp .oh,.bp .bh{color:var(--bs-deep);font-size:12px;font-weight:700;margin:8px 0 2px;padding-top:6px;border-top:1px solid var(--bs-line)}
+.bp .gv{color:#1b5e20;font-weight:700}
+.bp .nt{font-size:12px;color:var(--bs-muted);margin-top:4px;line-height:1.35}
 
-/* ── POPUP ── */
-.bp{font-size:12px;max-width:340px;line-height:1.4}
-.bp h3{color:#1E4D7B;margin:0 0 4px;font-size:14px}
-.bp .pr{display:flex;justify-content:space-between;padding:2px 0}
-.bp .pl{color:#666}.bp .pv{font-weight:600;color:#333}
-.bp .dv{border-top:1px solid #ddd;margin:4px 0}
-.bp .sh{color:#2E7D32;font-size:11px;font-weight:700;margin:6px 0 2px;padding-top:4px;border-top:1px solid #ddd}
-.bp .oh{color:#e65100;font-size:11px;font-weight:700;margin:6px 0 2px;padding-top:4px;border-top:1px solid #ddd}
-.bp .bh{color:#1565c0;font-size:11px;font-weight:700;margin:6px 0 2px;padding-top:4px;border-top:1px solid #ddd}
-.bp .gv{color:#2E7D32;font-weight:700}
-.bp .nt{font-size:10px;color:#888;margin-top:4px;line-height:1.3}
-
-/* ── RESPONSIVE ── */
-@media(max-width:700px){
-  #fp{width:calc(100vw - 20px);right:10px;top:8px}
-  #below-map{padding:0}
-  .bm-steps{flex-direction:column}
-}
+/* reading sections */
+.bb-sw{display:inline-block;width:14px;height:14px;border-radius:3px;margin-bottom:8px}
+.bb-legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0}
+.bb-legend .bs-card{padding:16px}
+.bb-legend strong{display:block;font-family:Figtree,sans-serif;font-size:17px}
+.bb-legend span:last-child{font-size:14px;color:var(--bs-muted)}
+.bb-nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px;margin-top:28px}
 </style>
-</head>
-<body>
 
-<!-- ═══ PRE-MAP INTRO ═══ -->
-<section id="pre-map" class="bb-section bb-forest" style="padding:3rem 2rem 2.5rem;">
-  <div class="bb-inner" style="text-align:center;">
-    <div class="bb-eyebrow" style="justify-content:center;display:flex;align-items:center;gap:.5rem;"><span style="width:24px;height:2px;background:#f9a825;display:inline-block;"></span> The Hidden Economy</div>
-    <h2 style="max-width:620px;margin:0 auto 1.25rem;">Every Block Has a Budget.<br>Most People Never See It.</h2>
-    <p style="max-width:620px;margin:0 auto;color:rgba(255,255,255,.92);font-size:1.05rem;">Vancouver has <strong>5,806 blocks</strong> &mdash; each with &plusmn;100 residents. Collectively representing uncounted billions in economic activity. This new interactive map <strong>REVEALS</strong> the latent economic, influence and &ldquo;DIY&rdquo; power of each block, SuperBlock &amp; Neighbourhood.</p>
+</head>
+<body class="bs3">
+<div id="bs-site-header"></div>
+
+<main id="main">
+
+<!-- OFFER -->
+<section class="bs-section" style="padding-bottom:32px">
+  <div class="bs-wrap bs-split" style="align-items:end">
+    <div>
+      <span class="bs-label">Tools · Block Budget Explorer</span>
+      <h1>See what your block spends.</h1>
+    </div>
+    <div>
+      <p class="bs-lede" style="max-width:46ch">Vancouver has 5,806 blocks of about 100 residents each. Click any one to see its buying power, its voters and its hours, and what 5% kept local would do.</p>
+      <div class="bs-btns" style="margin-top:16px">
+        <a class="bs-btn" href="#map-wrap">Open the map</a>
+        <a class="bs-btn bs-btn-line" href="#how">How to use it</a>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- MAP — full viewport height, contains draggable floating panel -->
+<!-- MAP -->
+<div class="bb-mapbox">
 <div id="map-wrap">
 
-  <!-- MAP TITLE (top-left non-interactive overlay) -->
   <div id="map-title">
-    <h1>Block Share <b>Block Budget Data Explorer</b></h1>
-    <div class="su">5,806 Blocks &bull; 572 SuperBlocks &bull; 22 Neighbourhoods &bull; ~600K Residents &bull; Click any block to explore</div>
+    <h2>Block Budget Explorer</h2>
+    <div class="su">5,806 blocks · 572 SuperBlocks · 22 neighbourhoods · ~600K residents</div>
   </div>
 
-  <!-- FLOATING PANEL (draggable, tabbed: Stats / Layers / About) -->
   <div id="fp">
     <div id="fp-handle">
-      <span class="fp-title">&#x1F4CA; Block Budget Panel <span>drag to move</span></span>
-      <button id="fp-minimize" onclick="fpToggleMin()" title="Minimize/expand">&#8722;</button>
+      <span class="fp-title">Map panel <span>drag to move</span></span>
+      <button id="fp-minimize" onclick="fpToggleMin()" title="Minimize or expand" aria-label="Minimize or expand the panel">&#8722;</button>
     </div>
-    <div id="fp-tabs">
-      <div class="fp-tab active" onclick="fpTab('stats')">Stats</div>
-      <div class="fp-tab" onclick="fpTab('layers')">Layers</div>
-      <div class="fp-tab" onclick="fpTab('about')">About</div>
+    <div id="fp-tabs" role="tablist">
+      <div class="fp-tab active" role="tab" tabindex="0" onclick="fpTab('stats')">Stats</div>
+      <div class="fp-tab" role="tab" tabindex="0" onclick="fpTab('layers')">Layers</div>
+      <div class="fp-tab" role="tab" tabindex="0" onclick="fpTab('about')">About</div>
     </div>
 
-    <!-- STATS TAB -->
     <div class="fp-panel active" id="fp-stats">
-      <div style="padding:10px 14px">
-        <div class="stat-row"><span class="stat-label">Residential Blocks</span><span class="stat-val">5,806</span></div>
+      <div style="padding:12px 14px">
+        <div class="stat-row"><span class="stat-label">Residential blocks</span><span class="stat-val">5,806</span></div>
         <div class="stat-row"><span class="stat-label">SuperBlocks (~10 blocks)</span><span class="stat-val">572</span></div>
         <div class="stat-row"><span class="stat-label">Schools</span><span class="stat-val">194</span></div>
-        <div class="stat-row"><span class="stat-label">BIA Business Zones</span><span class="stat-val">24</span></div>
-        <div class="stat-row"><span class="stat-label">Community Centres</span><span class="stat-val">27</span></div>
+        <div class="stat-row"><span class="stat-label">BIA business zones</span><span class="stat-val">24</span></div>
+        <div class="stat-row"><span class="stat-label">Community centres</span><span class="stat-val">27</span></div>
         <div class="stat-row"><span class="stat-label">Parks</span><span class="stat-val">218</span></div>
-        <div class="stat-row"><span class="stat-label">Non-Market Housing</span><span class="stat-val">622</span></div>
+        <div class="stat-row"><span class="stat-label">Non-market housing</span><span class="stat-val">622</span></div>
         <div class="legend-section">
-          <h4>Median After-Tax HH Income</h4>
-          <div class="li"><span class="ls" style="background:#c62828"></span> &lt; $45,000</div>
-          <div class="li"><span class="ls" style="background:#e65100"></span> $45K &ndash; $55K</div>
-          <div class="li"><span class="ls" style="background:#f9a825"></span> $55K &ndash; $63K</div>
-          <div class="li"><span class="ls" style="background:#66bb6a"></span> $63K &ndash; $73K</div>
-          <div class="li"><span class="ls" style="background:#2E7D32"></span> $73K &ndash; $90K</div>
-          <div class="li"><span class="ls" style="background:#1b5e20"></span> &gt; $90K</div>
+          <h4>Median after-tax household income</h4>
+          <div class="li"><span class="ls" style="background:#c62828"></span> Under $45,000</div>
+          <div class="li"><span class="ls" style="background:#e65100"></span> $45K – $55K</div>
+          <div class="li"><span class="ls" style="background:#f9a825"></span> $55K – $63K</div>
+          <div class="li"><span class="ls" style="background:#66bb6a"></span> $63K – $73K</div>
+          <div class="li"><span class="ls" style="background:#2E7D32"></span> $73K – $90K</div>
+          <div class="li"><span class="ls" style="background:#1b5e20"></span> Over $90K</div>
         </div>
       </div>
     </div>
 
-    <!-- LAYERS TAB -->
     <div class="fp-panel" id="fp-layers">
-      <div style="padding:10px 14px">
+      <div style="padding:12px 14px">
         <div class="lyr-group">
-          <h4>Block Layers</h4>
-          <label class="lt"><input type="checkbox" id="lyr-blocks" checked onchange="tog('blocks')"><span class="sw" style="background:rgba(30,77,123,.6)"></span> Blocks (income-coloured)</label>
+          <h4>Block layers</h4>
+          <label class="lt"><input type="checkbox" id="lyr-blocks" checked onchange="tog('blocks')"><span class="sw" style="background:rgba(30,77,123,.6)"></span> Blocks (by income)</label>
           <label class="lt"><input type="checkbox" id="lyr-sb" checked onchange="tog('sb')"><span class="sw" style="background:rgba(255,152,0,.3);border:2px solid #ff9800"></span> SuperBlock zones (~10 blocks)</label>
         </div>
         <div class="lyr-group">
-          <h4>Schools &amp; Economy</h4>
+          <h4>Schools and economy</h4>
           <label class="lt"><input type="checkbox" id="lyr-schools" checked onchange="tog('schools')"><span class="sw" style="background:#ff9800"></span> Schools (194)</label>
-          <label class="lt"><input type="checkbox" id="lyr-bia" checked onchange="tog('bia')"><span class="sw" style="background:rgba(255,235,59,.4)"></span> BIA Boundaries (24)</label>
+          <label class="lt"><input type="checkbox" id="lyr-bia" checked onchange="tog('bia')"><span class="sw" style="background:rgba(255,235,59,.6)"></span> BIA boundaries (24)</label>
         </div>
         <div class="lyr-group">
-          <h4>Community Infrastructure</h4>
-          <label class="lt"><input type="checkbox" id="lyr-centres" checked onchange="tog('centres')"><span class="sw" style="background:#e040fb"></span> Community Centres (27)</label>
+          <h4>Community infrastructure</h4>
+          <label class="lt"><input type="checkbox" id="lyr-centres" checked onchange="tog('centres')"><span class="sw" style="background:#e040fb"></span> Community centres (27)</label>
           <label class="lt"><input type="checkbox" id="lyr-parks" checked onchange="tog('parks')"><span class="sw" style="background:#4caf50"></span> Parks (218)</label>
-          <label class="lt"><input type="checkbox" id="lyr-housing" checked onchange="tog('housing')"><span class="sw" style="background:#42a5f5"></span> Non-Market Housing (622)</label>
+          <label class="lt"><input type="checkbox" id="lyr-housing" checked onchange="tog('housing')"><span class="sw" style="background:#42a5f5"></span> Non-market housing (622)</label>
         </div>
       </div>
     </div>
 
-    <!-- ABOUT TAB -->
     <div class="fp-panel" id="fp-about">
       <div style="padding:12px 14px">
-        <h3>&#x1F4CA; Block Budget Data Explorer</h3>
-        <p>This map reveals the <strong>hidden economic power</strong> of Vancouver neighbourhoods &mdash; block by block, combining City of Vancouver open data with Statistics Canada census income profiles.</p>
-        <p>Each block (~100 residents) belongs to a <strong>SuperBlock</strong> (~1,000 residents) &mdash; the organizing unit for the Block Share cooperative economy. Redirecting just <strong>5%</strong> of local spending generates a <strong>2.6&times; multiplier</strong> back into the community.</p>
-        <div class="step-list">
-          <div class="about-step"><div class="num">1</div><div class="txt"><b>Explore the map</b>Colours show median after-tax income per block.</div></div>
-          <div class="about-step"><div class="num">2</div><div class="txt"><b>Toggle layers</b>Use the Layers tab to show/hide schools, BIAs, parks, centres.</div></div>
-          <div class="about-step"><div class="num">3</div><div class="txt"><b>Click any block</b>See a full Block Budget breakdown with Buying Power &amp; Community Credits potential.</div></div>
-          <div class="about-step"><div class="num">4</div><div class="txt"><b>Find your SuperBlock</b>Dashed circles group ~10 blocks into cooperative units.</div></div>
-        </div>
+        <p>This map shows the hidden economic power of Vancouver neighbourhoods, block by block, combining City of Vancouver open data with Statistics Canada census income profiles.</p>
+        <p>Each block (~100 residents) belongs to a <strong>SuperBlock</strong> (~1,000 residents), the organizing unit of the Block Share cooperative economy. Redirecting just <strong>5%</strong> of local spending generates a <strong>2.6× multiplier</strong> back into the community.</p>
       </div>
     </div>
-    <div class="fp-note"><b>Data:</b> COV Open Data (May 2025) &bull; StatCan Census 2016 via COV Local Area Profiles</div>
-  </div><!-- /fp -->
+    <div class="fp-note">Data: City of Vancouver Open Data (May 2025) · StatCan Census 2016 via COV Local Area Profiles</div>
+  </div>
 
   <div id="map"></div>
-</div><!-- /map-wrap -->
-
-  <!-- ═══ HOW TO USE — just below map ═══ -->
-  <section class="bb-section bb-dark-map" style="background:#0d1b2a;padding:2.5rem 2rem;">
-    <div class="bb-inner">
-      <div class="bb-eyebrow" style="color:#66bb6a;">How to Explore</div>
-      <h2 style="color:#fff;font-size:clamp(1.3rem,2.5vw,1.7rem);margin-bottom:1.5rem;">Four Moves. Sixty Seconds. Your Block Budget.</h2>
-      <div class="bb-steps">
-        <div class="bb-step"><div class="bb-step-num">1</div><div class="bb-step-content" style="color:rgba(255,255,255,.88);"><strong style="color:#fff;">Explore the map above.</strong> Colours show median after-tax income. Zoom in to find your neighbourhood.</div></div>
-        <div class="bb-step"><div class="bb-step-num">2</div><div class="bb-step-content" style="color:rgba(255,255,255,.88);"><strong style="color:#fff;">Toggle the layers.</strong> Use the floating panel&rsquo;s Layers tab to reveal schools, parks, BIA zones, community centres, and non-market housing.</div></div>
-        <div class="bb-step"><div class="bb-step-num">3</div><div class="bb-step-content" style="color:rgba(255,255,255,.88);"><strong style="color:#fff;">Click any block.</strong> The popup shows a full Block Budget: Buying Power, 5% redirect multiplier, Doing Power, and the CC split.</div></div>
-        <div class="bb-step"><div class="bb-step-num">4</div><div class="bb-step-content" style="color:rgba(255,255,255,.88);"><strong style="color:#fff;">Find your SuperBlock.</strong> Dashed circles group ~10 blocks into cooperative units &mdash; the building blocks of the Block Share economy.</div></div>
-      </div>
-    </div>
-  </section>
-
-
-<!-- ═══ SCROLL TRANSITION ═══ -->
-<div id="scroll-hint" style="background:linear-gradient(135deg, #0d2137 0%, #0f2b1d 100%);text-align:center;padding:10px 0;cursor:pointer;border-top:1px solid rgba(102,187,106,.25);border-bottom:1px solid rgba(102,187,106,.15);" onclick="document.getElementById('below-map').scrollIntoView({behavior:'smooth'})">
-  <span style="color:#66bb6a;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-family:'JetBrains Mono',monospace;">&#x25BC; &nbsp;Explore the Story Below&nbsp; &#x25BC;</span>
+</div>
 </div>
 
-<!-- ═══ BLOCK BEATS NARRATIVE ═══ -->
-<div id="below-map">
-
-
-
-  <!-- ═══ 02 · WHAT THE COLOURS MEAN — cream ═══ -->
-  <section class="bb-section bb-light">
-    <div class="bb-inner">
-      <div class="bb-eyebrow">02 &middot; Reading the Map</div>
-      <h2>Every Dot Is a Block. Every Colour Is a Story.</h2>
-      <p>The map above colours each block by <strong>median after-tax household income</strong>, drawn from Statistics Canada census data overlaid on City of Vancouver open data. Six tiers tell the story of Vancouver&rsquo;s income landscape:</p>
-      <div class="bb-legend-grid">
-        <div class="bb-legend-card" style="border-top:3px solid #c62828"><span class="bb-legend-val">&lt; $45K</span><span class="bb-legend-label">Deep stress</span></div>
-        <div class="bb-legend-card" style="border-top:3px solid #e65100"><span class="bb-legend-val">$45–55K</span><span class="bb-legend-label">Working tight</span></div>
-        <div class="bb-legend-card" style="border-top:3px solid #f9a825"><span class="bb-legend-val">$55–63K</span><span class="bb-legend-label">City median</span></div>
-        <div class="bb-legend-card" style="border-top:3px solid #66bb6a"><span class="bb-legend-val">$63–73K</span><span class="bb-legend-label">Moderate comfort</span></div>
-        <div class="bb-legend-card" style="border-top:3px solid #2E7D32"><span class="bb-legend-val">$73–90K</span><span class="bb-legend-label">Strong position</span></div>
-        <div class="bb-legend-card" style="border-top:3px solid #1b5e20"><span class="bb-legend-val">&gt; $90K</span><span class="bb-legend-label">Upper tier</span></div>
-      </div>
-      <p>Click any block. The popup reveals a full <strong>Block Budget breakdown</strong>: Buying Power, the 5% redirect multiplier, Doing Power, and the 33% Cash / 67% Labour+Assets split for Community Credyts.</p>
+<!-- ACTION -->
+<section class="bs-section" id="how">
+  <div class="bs-wrap">
+    <h2>Four moves, sixty seconds, your block budget</h2>
+    <div class="bs-grid" style="margin-top:28px">
+      <div class="bs-card"><span class="bs-label">1</span><h3>Find your area</h3><p>Zoom in to your neighbourhood. Colours show median after-tax income.</p></div>
+      <div class="bs-card"><span class="bs-label">2</span><h3>Turn layers on or off</h3><p>Use the panel's Layers tab to show schools, parks, BIA zones, community centres and non-market housing.</p></div>
+      <div class="bs-card"><span class="bs-label">3</span><h3>Click a block</h3><p>See its Block Budget: buying power, the 5% redirect, doing power and the Community Credits split.</p></div>
+      <div class="bs-card"><span class="bs-label">4</span><h3>Find your SuperBlock</h3><p>Dashed circles group about 10 blocks into one cooperative unit.</p></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ═══ 03 · SUPERBLOCKS — navy ═══ -->
-  <section class="bb-section bb-navy">
-    <div class="bb-inner">
-      <div class="bb-eyebrow">03 &middot; The SuperBlock Unit</div>
-      <h2>Ten Blocks. Three Hundred Households. One Cooperative Economy.</h2>
-      <p>The dashed circles on the map are <strong>SuperBlocks</strong> &mdash; clusters of roughly 10 blocks, about 1,000 residents. This is the organising unit of the Block Share cooperative economy: small enough that neighbours can know each other, large enough to sustain a real local exchange.</p>
-      <p>Vancouver has <strong>572 SuperBlocks</strong>. Each one is a potential micro-economy &mdash; a place where childcare, meals, tutoring, tool-sharing, and skilled labour can be exchanged in Community Credyts without ever touching a bank.</p>
-      <div class="bb-stat-grid">
-        <div class="bb-stat-card"><span class="bb-stat-val">572</span><span class="bb-stat-label">SuperBlocks</span></div>
-        <div class="bb-stat-card"><span class="bb-stat-val">~1,000</span><span class="bb-stat-label">Residents each</span></div>
-        <div class="bb-stat-card"><span class="bb-stat-val">2.6&times;</span><span class="bb-stat-label">Multiplier at 5%</span></div>
-      </div>
+<!-- RESULT: reading the map -->
+<section class="bs-section" id="below-map">
+  <div class="bs-wrap bs-read">
+    <h2>Every dot is a block. Every colour is a story.</h2>
+    <p style="margin-top:20px">The map colours each block by median after-tax household income, from Statistics Canada census data overlaid on City of Vancouver open data. Six tiers:</p>
+    <div class="bb-legend">
+      <div class="bs-card"><span class="bb-sw" style="background:#c62828"></span><strong>Under $45K</strong><span>Deep stress</span></div>
+      <div class="bs-card"><span class="bb-sw" style="background:#e65100"></span><strong>$45–55K</strong><span>Working tight</span></div>
+      <div class="bs-card"><span class="bb-sw" style="background:#f9a825"></span><strong>$55–63K</strong><span>City median</span></div>
+      <div class="bs-card"><span class="bb-sw" style="background:#66bb6a"></span><strong>$63–73K</strong><span>Moderate comfort</span></div>
+      <div class="bs-card"><span class="bb-sw" style="background:#2E7D32"></span><strong>$73–90K</strong><span>Strong position</span></div>
+      <div class="bs-card"><span class="bb-sw" style="background:#1b5e20"></span><strong>Over $90K</strong><span>Upper tier</span></div>
     </div>
-  </section>
+    <p>Click any block and the popup shows its full Block Budget: buying power, the 5% redirect multiplier, doing power, and the 33% cash / 67% labour-and-assets split for Community Credits.</p>
+  </div>
+</section>
 
-  <!-- ═══ PULLQUOTE ═══ -->
-  <section class="bb-section bb-pullquote bb-warm">
-    <div class="bb-pullquote-inner">
-      <div class="bb-pullquote-bar"></div>
-      <blockquote>When neighbours redirect just 5% of spending into a shared local economy, the multiplier effect returns 2.6&times; the value back into the community.</blockquote>
+<section class="bs-section bs-wash">
+  <div class="bs-wrap bs-read">
+    <h2>Ten blocks, one cooperative economy</h2>
+    <p style="margin-top:20px">The dashed circles on the map are <strong>SuperBlocks</strong>: clusters of roughly 10 blocks and about 1,000 residents. This is the organizing unit of the Block Share cooperative economy, small enough that neighbours can know each other and large enough to sustain a real local exchange.</p>
+    <p>Vancouver has 572 SuperBlocks. Each one is a potential micro-economy, a place where childcare, meals, tutoring, tool-sharing and skilled labour can be exchanged in Community Credits without ever touching a bank.</p>
+    <div class="bb-nums">
+      <div><span class="bs-num">572</span><span>SuperBlocks</span></div>
+      <div><span class="bs-num">~1,000</span><span>residents each</span></div>
+      <div><span class="bs-num">2.6×</span><span>multiplier at 5%</span></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ═══ 04 · LAYERS — cream ═══ -->
-  <section class="bb-section bb-light">
-    <div class="bb-inner">
-      <div class="bb-eyebrow">04 &middot; Infrastructure Layers</div>
-      <h2>Schools. Parks. Centres. The Scaffolding of Community Life.</h2>
-      <p>The map isn&rsquo;t just income dots. Toggle the layers in the floating panel to reveal the <strong>community infrastructure</strong> that already exists in every neighbourhood:</p>
-      <div class="bb-layer-grid">
-        <div class="bb-layer-card"><span class="bb-layer-icon" style="background:#ff9800">&#x1F3EB;</span><span class="bb-layer-name">194 Schools</span><span class="bb-layer-desc">The anchor institutions where families already gather</span></div>
-        <div class="bb-layer-card"><span class="bb-layer-icon" style="background:#e040fb">&#x1F3DB;</span><span class="bb-layer-name">27 Community Centres</span><span class="bb-layer-desc">Natural hubs for exchange, workshops, and pop-up markets</span></div>
-        <div class="bb-layer-card"><span class="bb-layer-icon" style="background:#4caf50">&#x1F333;</span><span class="bb-layer-name">218 Parks</span><span class="bb-layer-desc">Public commons, event space, and ecological micro-assets</span></div>
-        <div class="bb-layer-card"><span class="bb-layer-icon" style="background:#42a5f5">&#x1F3E0;</span><span class="bb-layer-name">622 Non-Market Housing</span><span class="bb-layer-desc">Where affordability meets community density</span></div>
-        <div class="bb-layer-card"><span class="bb-layer-icon" style="background:rgba(255,235,59,.7)">&#x1F3EA;</span><span class="bb-layer-name">24 BIA Zones</span><span class="bb-layer-desc">Business Improvement Areas &mdash; local commerce corridors</span></div>
-      </div>
+<section class="bs-section">
+  <div class="bs-wrap">
+    <div class="bs-read">
+      <h2>The scaffolding of community life</h2>
+      <p style="margin-top:12px">The map isn't just income dots. The layers show the community infrastructure that already exists in every neighbourhood.</p>
     </div>
-  </section>
-
-  <!-- ═══ 05 · THE 5% QUESTION — forest ═══ -->
-  <section class="bb-section bb-forest">
-    <div class="bb-inner">
-      <div class="bb-eyebrow">05 &middot; The 5% Question</div>
-      <h2>What If Just One Twentieth Stayed Local?</h2>
-      <p>Every block popup shows the same calculation: take a block&rsquo;s total annual buying power, redirect <strong>5%</strong> into a cooperative local economy, and watch the multiplier compound. This isn&rsquo;t charity. It&rsquo;s a structural shift &mdash; the difference between money that passes through and money that <em>circulates</em>.</p>
-      <p>The Community Credyts model splits that redirected value into a <strong>33% Cash Reserve</strong> (real CAD backing) and <strong>67% Labour + Assets</strong> (hours contributed, micro-assets built). Together, they form a complementary currency that is <em>backed by real community wealth</em> &mdash; not debt.</p>
-      <div class="bb-inline-quote">
-        <p>The currency doesn&rsquo;t create new value. It <em>recognises</em> the value that already exists in every neighbourhood &mdash; and gives it a way to stay.</p>
-      </div>
+    <div class="bs-grid" style="margin-top:28px">
+      <div class="bs-card"><span class="bb-sw" style="background:#ff9800"></span><h3>194 schools</h3><p>The anchor institutions where families already gather.</p></div>
+      <div class="bs-card"><span class="bb-sw" style="background:#e040fb"></span><h3>27 community centres</h3><p>Natural hubs for exchange, workshops and pop-up markets.</p></div>
+      <div class="bs-card"><span class="bb-sw" style="background:#4caf50"></span><h3>218 parks</h3><p>Public commons, event space and ecological micro-assets.</p></div>
+      <div class="bs-card"><span class="bb-sw" style="background:#42a5f5"></span><h3>622 non-market homes</h3><p>Where affordability meets community density.</p></div>
+      <div class="bs-card"><span class="bb-sw" style="background:#fdd835"></span><h3>24 BIA zones</h3><p>Business Improvement Areas: local commerce corridors.</p></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ═══ CTA ═══ -->
-  <section class="bb-section bb-cta">
-    <div class="bb-cta-inner">
-      <h2>Your block already has power.<br>Now you can <em>see</em> it.</h2>
-      <p>The Block Budget Data Explorer is one tool in the Block Share ecosystem. Join your block, take the survey, explore the framework.</p>
-      <div class="bb-cta-buttons">
-        <a href="/onboarding/" class="bb-btn-gold">Take the Block Survey &rarr;</a>
-        <a href="/blockonomics/" class="bb-btn-ghost">Explore Blockonomics</a>
-      </div>
+<!-- WHY -->
+<section class="bs-section bs-wash">
+  <div class="bs-wrap bs-read">
+    <h2>What if one twentieth stayed local?</h2>
+    <p style="margin-top:20px">Every block popup runs the same calculation: take a block's total annual buying power, redirect 5% into a cooperative local economy, and watch the multiplier compound. This isn't charity. It's the difference between money that passes through and money that circulates.</p>
+    <p>The Community Credits model splits that redirected value into a 33% cash reserve (real CAD backing) and 67% labour and assets (hours contributed, micro-assets built). Together they form a complementary currency backed by real community wealth, not debt.</p>
+    <blockquote class="bs-quote"><p>The currency doesn't create new value. It recognises the value that already exists in every neighbourhood, and gives it a way to stay.</p></blockquote>
+  </div>
+</section>
+
+<!-- NEXT -->
+<section class="bs-section">
+  <div class="bs-wrap bs-split">
+    <div>
+      <h2>Your block already has power. Now you can see it.</h2>
+      <p style="margin-top:12px;max-width:46ch">Join your block, take the Block Survey, and put that budget to work.</p>
     </div>
-  </section>
-
-  <!-- ═══ DATA SOURCE NOTE ═══ -->
-  <section class="bb-section bb-light" style="padding:2rem;">
-    <div class="bb-inner" style="text-align:center;">
-      <p style="font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.08em;color:#888;">DATA &middot; <a href="https://opendata.vancouver.ca" target="_blank" style="color:#888;text-decoration:underline;">City of Vancouver Open Data (May 2025)</a> &middot; Statistics Canada Census 2016 via COV Local Area Profiles</p>
-      <p style="font-size:.75rem;color:#888;margin-top:.5rem;">&copy; 2026 Block Share &middot; Vancouver, BC</p>
+    <div class="bs-btns" style="justify-content:flex-end;margin-top:0">
+      <a class="bs-btn" href="/join-block/">Join your block</a>
+      <a class="bs-btn bs-btn-line" href="/blockonomics/">Explore Blockonomics</a>
     </div>
-  </section>
+  </div>
+  <div class="bs-wrap"><p class="bs-small" style="margin-top:40px">Data: <a href="https://opendata.vancouver.ca" target="_blank" rel="noopener">City of Vancouver Open Data</a> (May 2025) · Statistics Canada Census 2016 via COV Local Area Profiles</p></div>
+</section>
 
-</div><!-- /below-map -->
+</main>
+<div id="bs-site-footer"></div>
 
 <script>
 /* @preserve
@@ -1672,13 +1548,13 @@ function sbPopup(s, i) {
 
 // === MAP ===
 var map = L.map('map', {zoomControl:true}).setView([49.2527,-123.1207],13);
-// Dark base without labels
+// Light base without labels
 var ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/';
-L.tileLayer(ESRI + 'World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+L.tileLayer(ESRI + 'World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
   attribution:'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ', maxZoom:19, maxNativeZoom:16
 }).addTo(map);
 // Labels layer - added AFTER all data layers via labelsLayer variable
-var labelsLayer = L.tileLayer(ESRI + 'World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
+var labelsLayer = L.tileLayer(ESRI + 'World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
   maxZoom:19, maxNativeZoom:16, opacity:1, pane:'tooltipPane'
 });
 
@@ -1844,12 +1720,6 @@ L.control.scale({imperial:false}).addTo(map);
 <script>
 // ── Map height (capped at 72vh so tabs/footer below remain reachable) ──────
 function setMapHeight() {
-  var navEl = document.querySelector('nav');
-  var wrap = document.getElementById('map-wrap');
-  if(navEl && wrap) {
-    var maxH = Math.round(window.innerHeight * 0.72);
-    wrap.style.height = maxH + 'px';
-  }
   if(window.map) setTimeout(function(){ map.invalidateSize(); }, 50);
 }
 window.addEventListener('resize', setMapHeight);
@@ -1894,7 +1764,9 @@ function fpToggleMin() {
     var clientX = e.touches ? e.touches[0].clientX : e.clientX;
     var clientY = e.touches ? e.touches[0].clientY : e.clientY;
     startX = clientX; startY = clientY;
-    startLeft = rect.left; startTop = rect.top;
+    var wr = document.getElementById('map-wrap').getBoundingClientRect();
+    startLeft = rect.left - wr.left; startTop = rect.top - wr.top;
+    fp.style.bottom = 'auto';
     // Switch to absolute positioning
     fp.style.right = 'auto';
     fp.style.left = startLeft + 'px';
@@ -1935,100 +1807,12 @@ function fpToggleMin() {
 
 
 
-  <style>
+  
 
-  /* ══ Block Beats Narrative Sections ══ */
-  .bb-section{padding:4.5rem 2rem;}
-  .bb-inner{max-width:780px;margin:0 auto;}
-  .bb-eyebrow{font-family:'JetBrains Mono',monospace;font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.14em;margin-bottom:.75rem;}
-  .bb-inner h2{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(1.7rem,3.2vw,2.4rem);line-height:1.22;margin-bottom:1.5rem;}
-  .bb-inner p{margin-bottom:1.25rem;line-height:1.8;font-family:'DM Sans',sans-serif;}
-  .bb-inner p:last-child{margin-bottom:0;}
-  .bb-inner a{text-decoration:underline;text-underline-offset:3px;}
-
-  /* Light (cream) sections */
-  .bb-light{background:#faf6f0;}
-  .bb-light .bb-eyebrow{color:#c8891e;}
-  .bb-light h2{color:#1a1a1a;}
-  .bb-light p{color:#3a3a3a;font-size:1.05rem;}
-  .bb-light a{color:#1E4D7B;font-weight:600;}
-
-  /* Warm (cream-dark) sections */
-  .bb-warm{background:#f5f0e8;}
-
-  /* Forest sections */
-  .bb-forest{background:#0f2b1d;color:#fff;}
-  .bb-forest .bb-eyebrow{color:#f9a825;}
-  .bb-forest h2{color:#fff;}
-  .bb-forest p{color:rgba(255,255,255,.95);font-size:1.05rem;}
-  .bb-forest a{color:#fdd835;}
-  .bb-navy{background:linear-gradient(135deg,#1E4D7B 0%,#2c3e50 100%);color:#fff;}
-  .bb-navy .bb-eyebrow{color:#f9a825;}
-  .bb-navy h2{color:#fff;}
-  .bb-navy p{color:rgba(255,255,255,.95);font-size:1.05rem;}
-  .bb-navy a{color:#fdd835;}
-
-  /* Pullquote sections */
-  .bb-pullquote{padding:4rem 2rem;}
-  .bb-pullquote-inner{max-width:850px;margin:0 auto;text-align:center;}
-  .bb-pullquote-bar{width:48px;height:3px;background:#f9a825;margin:0 auto 2rem;}
-  .bb-pullquote-inner blockquote{font-family:'DM Serif Display',serif;font-size:clamp(1.5rem,3vw,1.9rem);line-height:1.45;color:#0f2b1d;font-style:italic;margin:0;}
-
-  /* Inline quote */
-  .bb-inline-quote{margin:2rem 0;padding:0 0 0 1.5rem;border-left:2px solid #f9a825;}
-  .bb-forest .bb-inline-quote p{font-family:'DM Serif Display',serif;font-size:1.2rem;line-height:1.5;color:#fdd835;font-style:italic;margin:0;}
-
-  /* Legend grid */
-  .bb-legend-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:2rem 0;}
-  .bb-legend-card{background:#fff;border-radius:10px;padding:1.25rem 1rem;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.06);}
-  .bb-legend-val{display:block;font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:600;color:#1a1a1a;margin-bottom:.25rem;}
-  .bb-legend-label{display:block;font-size:.85rem;color:#666;}
-
-  /* Stat grid */
-  .bb-stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin:2.5rem 0;}
-  .bb-stat-card{text-align:center;padding:2rem 1rem;}
-  .bb-stat-val{font-family:'JetBrains Mono',monospace;font-size:2.2rem;font-weight:600;color:#f9a825;display:block;}
-  .bb-stat-label{font-size:.85rem;color:rgba(255,255,255,.95);margin-top:.25rem;display:block;}
-
-  /* Layer grid */
-  .bb-layer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.25rem;margin:2rem 0;}
-  .bb-layer-card{background:#fff;border-radius:10px;padding:1.25rem;box-shadow:0 2px 8px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:.4rem;}
-  .bb-layer-icon{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;font-size:1.1rem;margin-bottom:.25rem;}
-  .bb-layer-name{font-weight:600;font-size:.95rem;color:#1a1a1a;}
-  .bb-layer-desc{font-size:.88rem;color:#666;line-height:1.5;}
-
-  /* Steps */
-  .bb-steps{margin:2rem 0;}
-  .bb-step{display:flex;gap:1.25rem;align-items:flex-start;margin-bottom:1.5rem;}
-  .bb-step-num{width:40px;height:40px;min-width:40px;border-radius:50%;background:#f9a825;color:#0f2b1d;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:1rem;display:flex;align-items:center;justify-content:center;}
-  .bb-step-content{font-size:1rem;line-height:1.7;color:#3a3a3a;}
-  .bb-step-content strong{color:#1a1a1a;}
-
-  /* CTA */
-  .bb-cta{background:linear-gradient(135deg,#1E4D7B 0%,#2c3e50 100%);padding:5rem 2rem;text-align:center;position:relative;}
-  .bb-cta::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:100px;height:3px;background:#f9a825;}
-  .bb-cta-inner{max-width:600px;margin:0 auto;}
-  .bb-cta-inner h2{color:#fff;font-family:'DM Serif Display',serif;font-weight:400;font-size:2.2rem;margin-bottom:1rem;line-height:1.22;}
-  .bb-cta-inner h2 em{color:#f9a825;font-style:italic;}
-  .bb-cta-inner p{color:rgba(255,255,255,.85);margin-bottom:2.5rem;font-size:1.05rem;font-family:'DM Sans',sans-serif;line-height:1.7;}
-  .bb-cta-buttons{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
-  .bb-btn-gold{background:#f9a825;color:#0f2b1d;padding:.85rem 2rem;border-radius:8px;font-weight:600;text-decoration:none;font-size:.95rem;transition:all .25s;font-family:'DM Sans',sans-serif;}
-  .bb-btn-gold:hover{background:#fdd835;transform:translateY(-1px);}
-  .bb-btn-ghost{border:1.5px solid rgba(255,255,255,.6);color:#fff;padding:.85rem 2rem;border-radius:8px;font-weight:500;text-decoration:none;font-size:.95rem;transition:all .25s;font-family:'DM Sans',sans-serif;}
-  .bb-btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.1);}
-
-  @media(max-width:600px){
-    .bb-section{padding:3.5rem 1.5rem;}
-    .bb-pullquote{padding:3rem 1.5rem;}
-    .bb-legend-grid{grid-template-columns:repeat(2,1fr);}
-    .bb-stat-grid{grid-template-columns:1fr;}
-    .bb-layer-grid{grid-template-columns:1fr;}
-  }
-
-  /* Animation */
-  @keyframes bbFadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-  </style>
-
-<script src="/bs-nav-footer.js"></script>
+<script>
+// Phones: start with the map panel folded so the map stays visible
+if (window.innerWidth < 700 && typeof fpToggleMin === 'function') fpToggleMin();
+</script>
+<script src="/wp-content/uploads/bs-shared/v3/bs-site.js?v=1"></script>
 </body>
 </html>
